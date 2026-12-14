@@ -1,0 +1,372 @@
+# exp-12 review: COMPLETE
+
+Run: 20261107_015610_b56999b8c3
+Schema: exp12-v2.1
+
+## Editor verdict: RESUBMIT
+
+A clear partial-identification framework for first-price auctions that turns the bracket 'risk-neutral benchmark ≤ bid ≤ value' into sharp two-sided bounds on valuations, with a useful reinterpretation of GPV estimates as sharp upper bounds and of the associated reserve as a max-max reserve. Methodological novelty is a bounded but real advance, and insight is useful. Empirical and policy contributions are limited. The valuation-bound core is sound, apart from local proof defects. The headline claims of robustness to heterogeneity and to all overbidding models are overstated for the profit and reserve bounds. Those bounds rest on untested counterfactual assumptions. Empirical validity is judged visually, on one dataset with sizeable documented violations and no inference. The n=6 'exact' reserve conclusion is fragile. Repair is substantial but within the current design: calibrate the claims, state and test a distribution-level validity condition, add inference, and fix the proofs.
+
+## Rationale
+
+Scope of evidence. The supplied manuscript text ends early in Section 3.3. I could directly verify the abstract, the introduction, Section 2, Sections 3.1–3.2 and the start of 3.3. Statements about Sections 4–7, the Prop. 10–12 statements and the appendix proofs come from the reviewer record. I treat them as reported, not independently checked. All three reviewers completed both debate rounds and POST assessments. No issues were retracted. Three issues were narrowed by their originators: I000003, I000012, I000019 and I000020 have current versions that differ from their originals.
+
+Strongest credible contribution. All three reviewers converge on the same contribution. The paper replaces a specific overbidding model with the bracket 'RNBNE or RNBR bid ≤ bid ≤ value' and derives sharp, computable two-sided bounds on the valuation quantile function in first-price auctions. Several elements are clean and visible in the text:
+- Lemma 1's linear-in-q characterisation and the Prop. 2 one-dimensional reformulation.
+- The finite-for-α<1, divergent-at-the-top shape of the RNBNE upper bound, with clear intuition.
+- The reading of the GPV inverse as a sharp upper bound under RNBR overbidding (Prop. 5).
+- The max-max reserve interpretation (Prop. 6).
+- Counterexamples showing that the two restrictions are not nested under heterogeneity.
+Because the valuation bounds rest on pointwise dominance, they carry over to heterogeneous bid functions. No reviewer challenged this core.
+
+Soundness. The current concerns fall into four clusters.
+
+(1) The robustness claims outrun the proofs (I000002, I000011, I000014). The abstract says the bounds on valuations, the seller payoff and the optimal reserve are 'consistent with ... all models of overbidding' and 'remain valid if different bidders employ different bidding strategies'. The body, as reported, proves heterogeneity robustness only for the valuation bounds and some profit lower bounds. The profit upper bound, which drives the reserve-price result, is explicitly a conjecture. The text I can see also undercuts 'all models': Assumption 2 is said to fail for level-k, and the MaxMin model is covered only conditionally. The visible proof of Prop. 3 also derives s(t,r) ≥ s(t,0) from Assumption 2, not from rationality alone. That conflicts with the reported Prop. 11(2) justification. The debate added that the supporting CRRA simulation gives each type its own-population equilibrium, not a best reply in the mixed population (A000002). This weakens the simulation as evidence for the conjecture. Nobody rebutted this cluster. It damages a headline claim but leaves the valuation-bound core intact.
+
+(2) The counterfactual foundation of the policy results (I000010, I000015). The profit and reserve bounds depend on Assumptions 2–3. These are structural restrictions on counterfactual bidding, not experimental findings. Their coverage claims are deferred to an unpublished companion note, and the data contain no reserve variation. The paper does flag an 'additional assumption' in the introduction. Even so, the reserve-price conclusions are conditional on untested restrictions.
+
+(3) Empirical validity and inference (I000001, I000005, I000008, I000009, I000016, I000020, I000021).
+- Section 2, which I could verify, reports that 8.7% and 25.6% of bids fall below RNBNE, and 8.2% and 28.2% below RNBR, for n=3 and n=6. Yet the restriction is imposed pointwise for every bidder and every valuation.
+- Validity is reportedly judged by eye on the same dataset. There is no sampling uncertainty, and repeated subject-level observations are treated as independent.
+- The debate sharpened this into a constructive point. What actually delivers validity is presumably a pooled, quantile-level dominance condition, and only t ≥ α enters the upper bound at α. Because valuations are observed, the condition is testable in sample. The lower bound is validated trivially by rationality, so only the upper bound is informative, and the RNBNE upper bound is nearly vacuous at the top.
+- Inference is deferred, and consistency for the RNBR and varying-n estimators is asserted rather than shown.
+- I000020, narrowed and conditional on c=0 and a positive density near zero, argues that the reported n=6 reserve set {0} is a knife-edge object. In population, small positive reserves should not be excluded. The reported exclusion plausibly reflects boundary or plug-in effects, given the reported choice b̂(0)=y_1>0. For the EP bound the originator itself calls this a plausibility argument, so I weight it as material but not decisive by itself.
+Taken together, the 'determined exactly' claim for n=6 is not supported as stated. The seller value c is also unreported (I000007).
+
+(4) Local proof and statement defects (I000004, I000019, I000003).
+- Prop. 1(2): the Econometrician independently verified that inequality (16) holds only at n=2 and reverses for n>2, and that the evaluation point is mis-specified. The originator concedes the strictness sub-point is cosmetic, and the fix appears mechanical.
+- Prop. 10 reportedly invokes Assumption 2 but uses an object whose validity needs Assumption 3.
+- The sup-norm continuity step behind Prop. 12's consistency claim is asserted without proof. Reviewers rank this as the most consequential of the local gaps.
+- Sharpness of the EP/SIV lower bounds and the SIV upper bound, and the conditions for a non-empty identified set, are unestablished. The originator conceded that the EP upper bound is sharp by construction.
+These are repairable supporting-claim problems.
+
+The RNBR preference (I000006, I000012, I000018). The current point after narrowing is conceptual. Under a common strategy, RNBR's tighter bounds follow mechanically from a stronger restriction, and the trade-off is never discussed. The debate established that the reported prevalence shares are mixed in sign and carry no standard errors, so they cannot rank the two restrictions in either direction. I note that the paper's own footnote 3 already concedes that the nesting fails in the heterogeneous data. This tempers the complaint somewhat but also makes 'tends to yield tighter bounds' an uninterpreted reason for preferring RNBR. I000013 (lab-to-field transfer) and I000017 (reliance on an unpublished note; the unqualified claim that RNBR overbidding has not been studied experimentally) are framing and positioning points.
+
+Stated novelty. The reviewers agree on MEDIUM methodological novelty: a Haile–Tamer-style bounding approach carried to first-price auctions via lab-motivated inequalities, plus the GPV-as-upper-bound reinterpretation. They split on theoretical novelty, with the Theorist at MEDIUM and the Econometrician and Historian at LOW. I see the characterisations as non-trivial but bounded. They agree that empirical novelty is LOW (a reanalysis of one lab dataset) and that policy novelty is LOW (conditional on untested counterfactual assumptions and point estimates).
+
+Insight. Unanimously MEDIUM. The explanation of the tail divergence and the max-max interpretation is genuinely illuminating. The paper does not explain why the bounds survive documented violations, and its case for RNBR is partly mechanical.
+
+Repair scope. All three reviewers assess level 2: substantial work within the current data and design. Under that repair the paper remains the same paper. No current issue undermines the central valuation-bound contribution. Several issues materially weaken the headline robustness, policy and empirical-validity claims. Together they need more than local edits: inference, a stated and tested validity condition, recalibrated claims, and corrected proofs. Hence RESUBMIT rather than ACCEPT or REJECT. Reviewer agreement is complete, so there is no residual disagreement to preserve beyond the theoretical-novelty split and the conditional status of I000020.
+
+## Author letter
+
+Dear authors,
+
+Thank you for an interesting and clearly motivated paper. All three referees value the core idea: use the experimentally motivated bracket 'risk-neutral benchmark ≤ bid ≤ value' to obtain sharp, computable bounds on the valuation distribution. They highlight the quantile-space characterisation (Lemma 1, Prop. 2) and the intuition for why the RNBNE upper bound is finite below the top but diverges at α→1. They also value the reinterpretation of GPV estimates as sharp upper bounds on valuations and profit, with the associated max-max reserve reading. The robustness of the valuation bounds to heterogeneous bid functions is a real advantage. We are inviting a substantial revision. The main problems are that several headline claims go beyond what is proved or tested, and that the empirical section lacks inference and a stated validity condition.
+
+1. Calibrate the robustness claims. The abstract says the bounds on valuations, seller payoff and the optimal reserve are consistent with 'all models of overbidding' and remain valid under heterogeneous strategies. As we understand the paper, only the valuation bounds and, with extra monotonicity, the profit lower bounds are proved under heterogeneity. The profit upper bound, which drives the reserve-price result, is conjectured. Assumption 2 excludes level-k, and MaxMin is covered only conditionally. Please restrict the abstract and introduction to what is proved, or prove the upper-bound conjecture. Your proof of Prop. 3 uses Assumption 2 to obtain s(t,r) ≥ s(t,0), so the Prop. 11(2) justification 'from rationality' needs reconciling with it. If you keep the heterogeneous simulation, use fixed bidder types who best respond in the mixed population, not each type's own-population equilibrium.
+
+2. Separate experimental and structural restrictions. Rationality and a central-tendency overbidding regularity are experimental findings. Assumptions 2–3 are counterfactual structural restrictions that your data, which contain no reserve variation, cannot test. Please say so explicitly. Please also bring the key supporting results now deferred to the unpublished companion note into an appendix: which models satisfy Assumptions 2–3, Assumption 3 as a sufficient condition for RNBR overbidding, and the claim that RNBNE and RNBR overbidding 'go hand in hand'.
+
+3. Explain and test why the bounds survive violations. Your data show 8–28% of bids below the benchmarks, while the restriction is imposed for every bidder and every valuation. Please state the weaker, distribution-level condition that actually delivers validity. Pooled quantile dominance is a natural candidate, using the fact that only t ≥ α enters the upper bound at α. Valuations are observed, so test it in sample against the realised valuation quantiles. Report quantitative gaps with subject-clustered uncertainty instead of relying on visual inspection, and add a sensitivity analysis to a share of non-overbidders.
+
+4. Add inference. Provide confidence sets or bootstrap bands for the valuation bounds, the profit bounds and the set of potentially optimal reserves. Use clustering by subject, since the same subject and valuation appear at n=3 and n=6. Address the finite-sample bias of max/min over n and boundary issues in the kernel estimates. Either supply the deferred consistency arguments for the RNBR and varying-n estimators or label them as conjectures.
+
+5. Revisit the n=6 reserve result. Please state the seller value c used in Section 6. One referee argues that with c=0 and a positive density near zero, small positive reserves should not be excluded in population, so the reported set {0} may reflect boundary or plug-in effects. You set b̂(0) above zero although the bound formulas assume b_n(0)=0. Please report the profit differences relative to π̂(0) on a fine grid near r=0 with sampling uncertainty, check robustness to the boundary treatment, and soften 'determined exactly' unless the exclusion is statistically supported.
+
+6. Reframe the RNBR preference. Under a common strategy, RNBR overbidding is the stronger restriction, so tighter bounds are expected mechanically. In heterogeneous data, which footnote 3 itself notes, the comparison has no clear interpretation. Please present the choice as a trade-off between assumption strength and bound tightness, explain how the RNBR shares in Section 2 were computed, and give their sampling uncertainty. Please also qualify, or support with a brief review, the claim that RNBR overbidding has not been considered in the experimental literature.
+
+7. Fix proof and statement issues.
+- Prop. 1(2): inequality (16) holds only at n=2. Rescale M, and evaluate the bound at an interior point.
+- Prop. 10: its hypothesis appears to need Assumption 3, not Assumption 2.
+- Prop. 12: supply the sup-norm continuity step.
+- Variation in n: clarify which bounds are sharp. The EP upper bound is sharp by construction. For the EP/SIV lower bounds and the SIV upper bound, either prove sharpness or present them as valid outer bounds, and state the conditions for a non-empty identified set together with their testable implications.
+- Correct the reported Section 4.2 wording slip.
+
+8. Briefly discuss when lab overbidding regularities can be expected to transfer to field settings. Your 'robust inference' framing depends on this.
+
+We believe these revisions would leave you with a cleaner and more credible paper built around the valuation-bound contribution, with the policy results properly qualified.
+
+## Revision path
+
+(1) Restate the abstract and introduction. Claim heterogeneity robustness for the valuation bounds, and for the profit lower bounds only under the stated monotonicity. Label the heterogeneous profit upper bound as a conjecture or prove it. Replace 'all models of overbidding' with the class actually covered. Reconcile Prop. 11(2) with the Prop. 3 proof. Redo the heterogeneous simulation with fixed types best responding in the mixed population.
+(2) Distinguish the experimental restrictions (rationality, central-tendency overbidding) from the structural counterfactual Assumptions 2–3. Move the key claims from the unpublished companion note into an appendix.
+(3) State a distribution-level sufficient condition for validity, such as pooled quantile dominance over t ≥ α. Test it against observed valuations with subject-clustered inference. Report quantitative bound-versus-truth gaps and a sensitivity analysis to a share of non-overbidders.
+(4) Add confidence sets or bootstrap bands for the valuation bounds, profit bounds and reserve sets. Treat finite-sample max/min bias and kernel boundary issues. Provide or qualify the consistency arguments, including the Prop. 12 continuity step.
+(5) Report c. Analyse π̃(r) − π̂(0) near r=0 with uncertainty and boundary robustness. Soften 'determined exactly' for n=6 unless the exclusion is statistically supported.
+(6) Present the RNBR choice as a trade-off between assumption strength and tightness. Document how the RNBR shares were computed, with standard errors. Qualify the claim that RNBR overbidding has not been studied experimentally.
+(7) Correct Prop. 1(2), the Prop. 10 hypothesis and the Section 4.2 wording. Prove or qualify sharpness for the EP/SIV lower bounds and the SIV upper bound, and state the non-emptiness conditions and their testable implications.
+(8) Add a short discussion of lab-to-field external validity.
+
+## PRE assessments
+
+### Theorist: OK
+
+Verdict: RESUBMIT
+The central idea is sound, and the core valuation-bound results (Lemma 1, Propositions 1–2, 4–5) hold up under my checks, apart from local proof errors. The weaknesses are mainly in scope and calibration. The premise of weak overbidding at all valuations is violated by 9–26% of bids in the only data set used, and 'validity' is assessed only by eye. The profit and reserve bounds need extra structural assumptions that exclude some models. Heterogeneity is not established for the profit upper bound. The sharpness of the bounds under SIV/EP is not fully proved. There is no inference. These issues call for meaningful repair, but the project remains the same paper.
+
+| Novelty domain | Judgment | Explanation |
+|---|---|---|
+| methodological | MEDIUM | The idea of using an experimentally documented inequality as the identifying restriction, with a quantile-based sharp upper-bound construction (Lemma 1, Proposition 2, an LP, a sieve estimator), is a bounded but real advance. The constructions are standard partial-identification tools applied to a new restriction. |
+| empirical | LOW | The empirical content is one re-analysis of a small, existing lab data set with known valuations. It documents RNBR overbidding prevalence and illustrates the bounds. It is useful as an illustration but offers no field application and no new data. |
+| theoretical | MEDIUM | The results on the shape of the upper bound (bounded for α<1, diverging at α→1), the relation between RNBNE and RNBR overbidding (Proposition 4), and the profit bounds are non-trivial, though they are derived with standard tools. The heterogeneity and variation-in-n extensions are only partly proved. |
+| policy | LOW | Bounds on the optimal reserve price are a modest policy-relevant output. They depend on strong counterfactual assumptions and are illustrated only in lab data and simulations. |
+
+Insight: MEDIUM — The paper explains clearly why the upper bound is finite for α<1 but explodes at the top, because the top bidder wins for sure and has no incentive to react. It also explains why RNBR overbidding is tied to the GPV estimator and why RNBNE shading leaves 'most room' for profit gains under reserves. The conceptual link between experiments and structural identification is useful. Several arguments, such as the sharpness claims under variation in n and the heterogeneity extension, are asserted more than explained.
+Repair scope: 2 — The core framework survives. Repairs are substantial but within the current design. They include correcting the Proposition 1(2) proof, proving sharpness (and non-emptiness conditions) under variation in n, proving or dropping the heterogeneous-bidder claims for profit bounds, adding inference, and recalibrating claims about generality and lab-to-field validity.
+Revision path: (1) Fix the Proposition 1(2) proof (evaluation point and the n>2 constant) and the strict inequality in 1(1). (2) Prove sharpness for SIV/EP, including conditions for non-emptiness, which are testable implications of the framework. (3) Prove or remove the heterogeneity claims for the profit and reserve bounds, add the missing counterfactual-monotonicity assumption in Proposition 11(2), and revise the abstract accordingly. State plainly that Assumptions 2–3 restrict the model class. (4) Provide confidence sets or at least bootstrap/subsampling uncertainty for the empirical bounds, a robustness analysis allowing a fraction of bidders or valuations to violate overbidding, and a proof of the continuity/consistency claims. (5) Soften the 'RNBR is preferable because tighter' argument and the 'exact optimal reserve' claim; report the seller value c used in Section 6 and compare against the known uniform benchmark. (6) Discuss external validity of lab restrictions for field data.
+
+### Econometrician: OK
+
+Verdict: RESUBMIT
+The valuation-bound identification results appear correct and well motivated, and the heterogeneity robustness for the valuation bounds follows from a pointwise dominance argument. The main weaknesses are on the empirical-design and inference side. 'Validity' is assessed on a single lab dataset by visual comparison with the known distribution, without sampling uncertainty or repeated-sample simulation. The bounds are plug-in estimates and have no confidence sets. The profit and reserve-price results rest on extra assumptions (2 and 3) that the experimental evidence does not motivate. Their upper bounds under heterogeneous bidders are unproven, and no counterfactual data are used to check them. The headline reserve-price conclusion for n=6 is a point statement about estimated bounds. Several claims are phrased more broadly than the evidence supports. These problems are repairable within the same framework, so the appropriate verdict is resubmit.
+
+| Novelty domain | Judgment | Explanation |
+|---|---|---|
+| methodological | MEDIUM | Using behavioral restrictions that bracket bids between a benchmark and the valuation yields sharp bounds in first-price auctions. These are formulated in quantile space with a sieve/LP implementation and extended to variation in n and to profit and reserve bounds. This is a bounded but real advance in the spirit of Haile–Tamer-type bounds, applied to a setting where those arguments do not carry over. The inference side is not developed. |
+| empirical | LOW | The only empirical content is a reanalysis of one existing lab dataset (828 bids). It documents the prevalence of overbidding relative to RNBR and reports bounds that include the known uniform distribution. It is not a new data source or new identification of an empirical question. |
+| theoretical | LOW | There are some technical characterizations: the divergence of the upper bound at α→1, the relation between RNBNE and RNBR overbidding under symmetry and its failure under heterogeneity, and the max-max reserve interpretation. These are properties of the bounds rather than a new economic theory. |
+| policy | MEDIUM | The paper provides a way to bound seller revenue and the optimal reserve price without committing to a bidding model. It also shows that GPV-based reserve prices can be read as max-max reserve prices. This is useful for practitioners, but the policy claims are not validated against any counterfactual data and rest on additional untested assumptions. |
+
+Insight: MEDIUM — The paper offers useful intuition for why the upper bound diverges only at the top of the distribution. It points out that experimental comparisons to RNBR rather than RNBNE are what structural work needs. It gives a clear framing of experimental findings as identifying restrictions and of GPV estimates as sharp upper bounds. The illumination is bounded because the empirical case for the restrictions and the practical size of the bounds are not probed deeply.
+Repair scope: 2 — The identification results can largely stand. The paper needs finite-sample inference or at least confidence sets, repeated-sample simulations, a more careful validation design, tighter proofs for the estimation results, and recalibrated claims on heterogeneity, robustness and the RNBR preference. That is substantial work within the current framework and data, not a different paper.
+Revision path: (1) Add inference for the bounds: confidence sets for the identified set or for the true parameter, e.g. via the cited Hsieh–Shi–Shum approach. This should address the plug-in bias of the min/max over n and the kernel density estimates in the GPV bound, and cluster by subject. (2) Add Monte Carlo evidence with sampling variation, including violations of overbidding by a minority of bidders, to show coverage and tightness. (3) Strengthen the empirical validation: report quantitative bound-violation checks, state how the RNBR overbidding shares were computed, and add sensitivity of the bounds to a share of non-overbidders. Either find data or an experiment with reserve prices to check the profit and reserve bounds, or clearly state that these are unvalidated. (4) Give complete proofs of the estimation results, or label them conjectural, and prove or drop the heterogeneity claim for the profit upper bounds. (5) Recalibrate the abstract and introduction: 'all models of overbidding', 'remain valid if bidders use different strategies', the RNBR preference, and field applicability.
+
+### Historian: OK
+
+Verdict: RESUBMIT
+The valuation-bound results are sound in their main outlines and form a coherent, useful contribution. Several headline statements go beyond what is shown. The abstract's claim that the bounds (including seller payoff and reserve price) remain valid under heterogeneous strategies is only partly proved. The framing as 'experimental findings as identifying restrictions' hides that the profit and reserve-price results rely on non-experimental counterfactual assumptions justified in an unpublished note. The empirical validation is in-sample, rests on one dataset, and has no sampling uncertainty. These issues call for narrowing and additional analysis rather than abandoning the project.
+
+| Novelty domain | Judgment | Explanation |
+|---|---|---|
+| methodological | MEDIUM | The construction of the sharp upper bound under RNBNE overbidding (the sup problem (3), its characterization in Prop. 2, the divergence as α→1) is a genuine technical ingredient. The RNBR bound (Prop. 5) is nearly immediate from the GPV inverse. The approach follows the behavioral-restriction logic of Haile and Tamer (2003), which the paper cites, so the novelty lies in transplanting it to first-price auctions with a different source of restrictions. |
+| empirical | LOW | The only empirical content is one 1989 laboratory dataset (n=3 and 6, known uniform valuations) used both to motivate the restrictions and to check the bounds. No field application is given. The prevalence figures for overbidding relative to RNBR are a new descriptive fact, but a narrow one. |
+| theoretical | LOW | Prop. 4 and the Appendix B counterexample clarify how RNBNE and RNBR overbidding relate, and Lemma 3 gives a bid-dominance result. These are modest supporting results. No new economic model is proposed. |
+| policy | LOW | Bounding the optimal reserve price and a 'max-max' interpretation of GPV is a potentially useful policy tool. However, it rests on counterfactual assumptions that are not experimentally grounded or tested here, and it is illustrated only on simulated examples and one lab dataset with no reserve-price variation. |
+
+Insight: MEDIUM — The paper clarifies why the upper bound explodes only as α→1 (only higher-valued bidders' bids constrain q(α)). It shows that GPV can be read as a robust upper-bound/max-max procedure. It gives a clear account of why RNBR and RNBNE are not nested with heterogeneous bidders. The broader 'experiments as identifying restrictions' framing is useful. Some intuition (the claimed advantage of RNBR) is partly mechanical, as the issues below note.
+Repair scope: 2 — The core valuation-bound results can stand. The repair is substantial but within the current design. It involves narrowing the heterogeneity and profit claims or proving the missing results, separating experimental from non-experimental assumptions, adding inference or sensitivity analysis to the validation, and correcting proof and statement inconsistencies. Broader validation would add more data but not require a new paper.
+Revision path: (1) Restate the abstract and conclusion so that robustness to heterogeneous strategies is claimed only for the valuation bounds and, with the explicit extra assumption, the profit lower bounds. Either prove the profit upper bound under heterogeneity or label it a conjecture. (2) Separate the 'experimental' restrictions (rationality, overbidding) from the counterfactual Assumptions 2–3, state clearly that the latter are not experimental findings, and give a self-contained justification (not only the unpublished note) or an evaluation of their plausibility. (3) Replace the visual validity check with formal treatment: state the weaker distribution-level condition that actually delivers validity, quantify how much violation the bounds tolerate, add confidence sets or at least bootstrap bands, and validate on additional experimental datasets, ideally with n and valuation designs not used to motivate the restrictions. (4) Qualify the 'first paper' and 'not considered in the experimental literature' claims and engage the cited experimental papers on beliefs versus bids. (5) Correct Prop. 10's hypothesis, the contradictory sentence in Sec. 4.2, the unproved continuity step and the deferred RNBR consistency in Sec. 5, and the v versus b notation in the lower profit bound.
+
+## POST assessments
+
+### Theorist: OK
+
+Verdict: RESUBMIT
+The central idea is sound and useful: bracketing bids between a benchmark and the valuation yields sharp, computable two-sided bounds on valuations, and the valuation-bound results are robust to heterogeneous bid functions via a pointwise dominance argument. Proof errors are local (Prop 1(2) constants, the Prop 10 hypothesis, an unproved continuity step). The weaknesses are mainly calibration and evidence. The restriction is a universal pointwise inequality that 9–28% of bids violate in the only data set, and validity is judged only by eye on the same data. The abstract's heterogeneity and 'all models' claims go beyond what is proved, especially for the profit upper bound. The reserve-price headline for n=6 is a point-estimate statement without inference, and it conflicts with the paper's own bound, which should leave small positive reserves unrejected when c=0. The preference for RNBR rests partly on mechanically tighter bounds. These problems call for substantial work within the same paper, not a different paper.
+
+| Novelty domain | Judgment | Explanation |
+|---|---|---|
+| methodological | MEDIUM | Using a lab-documented inequality (RNBNE or RNBR ≤ bid ≤ value) as the identifying restriction is a bounded but real advance. The quantile-space sharp-upper-bound construction (Lemma 1, Prop 2), the LP implementation, the sieve estimator, and the use of variation in n to tighten bounds are standard partial-identification tools applied to a new restriction. The inference side is not developed. |
+| empirical | LOW | The only empirical content is a reanalysis of one existing lab data set (414 bids each for n=3 and n=6, known uniform valuations). It reports a descriptive fact about overbidding relative to RNBR and illustrates the bounds. There is no new data, no field application, and the validity check is informal. |
+| theoretical | MEDIUM | The finite-for-α<1, divergent-at-α→1 characterization of the RNBNE upper bound, the Prop 4 relation between RNBNE and RNBR overbidding (with the heterogeneity counterexample), and the max-max reading of GPV profit bounds are non-trivial. They are derived with standard tools. The variation-in-n sharpness and heterogeneity extensions are only partly proved, so the advance is bounded. |
+| policy | LOW | Bounds on seller profit and the optimal reserve without committing to a bidding model are a useful policy-oriented output. They rest on additional counterfactual assumptions (2–3) that are untested because the data have no reserve-price variation. The headline n=6 result of an exactly optimal reserve of 0 is fragile. |
+
+Insight: MEDIUM — The paper explains clearly why only bids above quantile α bound q(α) from above, and hence why the bound is finite for α<1 but diverges at the top. It also shows that GPV estimates can be read as sharp upper bounds, and that the RNBNE profit bound is a max-max reserve. Framing experimental regularities as identifying restrictions is a useful synthesis. The illumination is bounded because the RNBR-preference argument is partly mechanical, and the validity and heterogeneity arguments are asserted rather than explained.
+Repair scope: 2 — The valuation-bound framework survives. Repairs are substantial but within the current design. They include correcting the Prop 1(2) algebra and the Prop 10 hypothesis, proving or narrowing the sharpness and heterogeneity claims, adding inference and a boundary-robust reserve-price analysis, replacing the visual validity check with a stated distribution-level condition and a quantitative test, and recalibrating the abstract.
+Revision path: (1) Fix the Prop 1(2) proof (rescale M by n−1, evaluate at an interior point), the Prop 10 hypothesis (Assumption 3), the Sec 4.2 sentence, and prove the continuity step behind Prop 12. (2) Clarify sharpness: the EP upper bound is sharp by construction. For the EP and SIV lower bounds and the SIV upper bound, either prove sharpness with the joint feasibility conditions or call the bounds valid outer bounds, and state the testable non-emptiness implications. (3) Restrict the abstract's heterogeneity and 'all models of overbidding' claims to what is proved: the valuation bounds and, with the stated extra assumption, the profit lower bounds. Label the profit-upper-bound claim a conjecture, and make the heterogeneous simulation use fixed bidder types best responding in the mixed population. (4) Provide subject-clustered confidence sets or bootstrap bands for the bounds and for the reserve-price set, using a boundary-robust treatment near α=0. Report the seller value c, the differences π̃(r)−π̂(0) on a fine grid near 0, and soften 'determined exactly' for n=6. (5) Replace the visual validity check with a stated pooled quantile-dominance condition tested against the observed valuations, plus sensitivity to a share of non-overbidders. Describe how RNBR shares were computed. (6) Treat the RNBR preference as a trade-off between assumption strength and tightness, not as evidence in its favor. Separate experimental restrictions from the structural Assumptions 2–3, and discuss external validity for field data.
+
+### Econometrician: OK
+
+Verdict: RESUBMIT
+The valuation-bound identification results are coherent and mostly sound, apart from local proof errors. They give a useful reading of GPV as a sharp upper bound and a transparent way to use lab regularities as identifying restrictions. The empirical-design and inference side is weak for the claims made. Validity is shown by eye on one dataset in which 9–28% of bids violate the individual-level restriction. No condition explains why the bounds survive. No sampling uncertainty is reported anywhere. The profit and reserve-price results rest on untested counterfactual assumptions. The headline n=6 'exact' reserve result is a comparison of point estimates at a boundary where the true profit differences are small and plug-in bias is plausible. The abstract overstates heterogeneity robustness for profit bounds. These are serious but repairable within the same paper, so RESUBMIT rather than REJECT.
+
+| Novelty domain | Judgment | Explanation |
+|---|---|---|
+| methodological | MEDIUM | Using the inequality RNBNE/RNBR ≤ bid ≤ value as the identifying restriction is a bounded but real advance. It yields two-sided sharp bounds on the valuation quantile function in first-price auctions, where Haile–Tamer-type arguments do not carry over. The supporting ingredients are the Lemma 1 quantile characterization, the sup problem (3)/(4), the LP (13), and the reading of the GPV inverse as a sharp upper bound. The tools are standard partial-identification tools applied to a new restriction. The inference side is undeveloped, which limits the methodological contribution as an applied tool. |
+| empirical | LOW | The empirical content is a reanalysis of one existing lab dataset of 414 bids per n. It documents overbidding shares relative to RNBR and shows bounds that contain the known uniform distribution. There is no new data and no field application. The same sample motivates the restrictions and validates the bounds, which limits what the facts establish. |
+| theoretical | LOW | The theoretical content consists of characterizations of the bounds: divergence of the RNBNE upper bound at α→1, the relation between RNBNE and RNBR overbidding under symmetry (Prop 4), its failure under heterogeneity, and the max-max reserve interpretation of GPV. These results are non-trivial but derived with standard tools. They are properties of the bounds, not a new economic theory. Several extensions, including sharpness under variation in n and the heterogeneity claims for profit, are asserted more than proved. |
+| policy | LOW | Bounding seller revenue and the optimal reserve without committing to a bidding model is potentially useful. The max-max reading of GPV reserve prices is a nice observation. The applied claims rest on untested counterfactual Assumptions 2–3 and on point-estimated bounds without inference. The headline n=6 'exact' reserve price is vulnerable to estimation artefacts, so the demonstrated policy value is limited. |
+
+Insight: MEDIUM — The paper explains clearly why the RNBNE upper bound is finite for α<1 but diverges at the top. Only bids above quantile α constrain q(α), and the top bidder wins for sure. It also ties GPV to a sharp upper bound and a max-max reserve. The framing of experimental regularities as direct identifying restrictions is useful. The illumination is bounded because the case for RNBR is partly mechanical, the premise is violated by 9–28% of bids without a stated condition for when the bounds nonetheless survive, and the counterfactual assumptions are not examined.
+Repair scope: 2 — The identification results can largely stand. Repair is substantial but within the current design and data. It requires inference (confidence sets, subject-clustered resampling), repeated-sample or misspecification simulations, a quantitative validity check with the observed valuations, boundary-robust treatment of the n=6 reserve-price claim, corrected proofs, and recalibrated claims on heterogeneity, the RNBR preference and generality.
+Revision path: (1) Add inference. Provide confidence sets for the valuation bounds, the profit bounds and the set of potentially optimal reserve prices. Use subject-clustered resampling, since the same subject-valuation appears at n=3 and n=6. Address the finite-sample bias of min/max over n and the kernel-density estimates, with boundary trimming near α=0 and α=1. (2) For the n=6 {0} result, report the profit differences relative to estimation error on a fine grid of r near 0. Also report the seller value c, and show robustness to boundary handling (footnote 18). Otherwise soften 'determined exactly'. (3) Replace the visual validity check with a quantitative one. Use the observed sample valuations as the benchmark, report min/max gaps between the estimated bounds and the empirical valuation quantiles, and state and test the distribution-level (quantile dominance) condition that makes the bounds robust to individual violations. Add Monte Carlo simulations with a fraction of non-overbidders. (4) Report how the RNBR shares in Section 2 were computed, with standard errors. Present RNBR as a stronger-assumption/tighter-bound trade-off rather than as an advantage, and note that under the heterogeneity the paper emphasizes the nesting does not hold. (5) Narrow the abstract. Claim heterogeneity robustness for the valuation bounds and profit lower bounds, and label the profit upper bound as conjectural. Exclude level-k and MaxMin explicitly in place of 'all models of overbidding'. State that Assumptions 2–3 are structural and not experimental, and that lab-to-field transfer is an extrapolation. (6) Fix the proof issues: the Prop 1(2) algebra, the Prop 10 hypotheses, and the unproved sup-norm continuity step behind Prop 12.
+
+### Historian: OK
+
+Verdict: RESUBMIT
+The valuation-bound identification results are coherent, useful and mostly checkable, and they remain a credible contribution. The paper's lineage and positioning are the weaker part. First, the headline 'experimental findings as identifying restrictions' converts an average lab regularity into a universal individual-level inequality, and the paper's own data show 8–28% violations. The bounds' apparent validity is explained only by eye. Second, the profit and reserve-price results rest on non-experimental Assumptions 2–3, and their support is deferred to an unpublished note. Third, the abstract's claims of 'all models of overbidding' and of validity under heterogeneous strategies go beyond what is proved. Fourth, the preference for RNBR is justified partly by tighter bounds that follow mechanically from a stronger restriction, and the supporting prevalence figures do not distinguish the two restrictions cleanly. The proof defects, the missing inference and the n=6 'exact' reserve claim are further, mostly local, problems, which peers have documented. These call for narrowing claims and adding analysis. None of them defeats the core valuation-bound result, so RESUBMIT is appropriate and a REJECT is not warranted.
+
+| Novelty domain | Judgment | Explanation |
+|---|---|---|
+| methodological | MEDIUM | The paper takes the Haile–Tamer idea of replacing a point-identifying model with weak behavioural inequalities and carries it to first-price auctions. Rationality plus overbidding relative to RNBNE or RNBR brackets bids. The paper adds a quantile-space sup characterisation (Lemma 1, Props. 1–2), an LP/sieve implementation, and the reading of GPV as a sharp upper bound (Prop. 5). Using variation in n through EP/SIV tightens the bounds. This is a bounded but real advance. The RNBR half is nearly immediate from the GPV inverse. The paper itself places the work 'close in spirit' to Haile and Tamer (2003), and its 'first paper' claim is hedged. |
+| empirical | LOW | The only empirical content is a re-analysis of one existing lab dataset (414 bids each for n=3 and n=6). The paper reports overbidding shares relative to RNBR, which is a new but narrow descriptive fact, and the same data are used to check the bounds. There is no field application and no new data. |
+| theoretical | LOW | The theory consists of properties of the bounds. These are the bounded-below-the-top, divergent-at-the-top shape of the RNBNE upper bound, the symmetric-case nesting of RNBR in RNBNE overbidding (Prop. 4) and its failure under heterogeneity (Appendix B), and the max-max reserve reading of GPV (Prop. 6). They are useful clarifications derived with standard tools. They do not amount to a new economic model or mechanism. |
+| policy | LOW | Bounding seller profit and the optimal reserve without committing to a bidding model is a useful idea. It rests on counterfactual Assumptions 2–3, which are not experimental findings and are justified mainly by an unpublished note. The data contain no reserve-price variation. The illustration is simulated or lab-based, so the policy contribution is conditional and unvalidated. |
+
+Insight: MEDIUM — The paper explains clearly why the upper bound is finite for α<1 but diverges at the top. Only bids above quantile α constrain q(α), and the top bidder wins for sure. It explains why GPV estimates can be read as sharp upper bounds and max-max reserve prices, and why RNBR and RNBNE overbidding are not nested under heterogeneity. The 'experiments as identifying restrictions' framing is a useful synthesis. The illumination is bounded. The argument for preferring RNBR is partly mechanical, and the paper does not say what it means for an average lab regularity to serve as a universal individual-level restriction.
+Repair scope: 2 — The valuation-bound framework stands and the project remains the same paper. The repairs are substantial but within the current design. They are to narrow or prove the heterogeneity and profit-upper-bound claims, separate the experimental restrictions from the counterfactual Assumptions 2–3, state and test the distribution-level condition that makes the bounds survive observed violations, and add inference. They also include fixing the proof and statement inconsistencies and recalibrating the lineage claims (what the experimental literature actually establishes, and reliance on unpublished notes).
+Revision path: (1) Restate the abstract and conclusion so that robustness to heterogeneous strategies is claimed for the valuation bounds. Claim it for the profit lower bounds only with the extra monotonicity assumption in Prop. 11(2)/(3). Label the profit upper bound under heterogeneity as a conjecture, or prove it. Replace 'all models of overbidding' with the class actually covered. (2) Say plainly that the experimental findings are rationality and a central-tendency overbidding regularity, which holds for 72–92% of bids in the one dataset. State that Assumptions 2–3 are structural counterfactual restrictions. Bring the key claims currently outsourced to the unpublished Grundl–Zhu (2019) note into an appendix. This covers which models satisfy the assumptions, and that RNBNE and RNBR overbidding go hand in hand. (3) State the weaker distribution-level condition that delivers validity, for example quantile dominance of the pooled bid distribution over the benchmark. Test it in sample against realised valuations, which are observed, with subject-clustered inference. Say where in α it can fail. (4) Add confidence sets or bootstrap bands. Report the n=6 reserve-price exclusion as a statistical statement, with attention to boundary bias near α=0, and state the seller value c used. (5) Present the RNBR-versus-RNBNE choice as a trade-off between assumption strength and tightness, and do not use tightness as evidence of superiority. Report how the RNBR shares in Sec. 2 were computed, with sampling uncertainty. (6) Qualify the negative claim that RNBR overbidding 'has not been considered in the experimental literature' with a brief review. (7) Correct Prop. 10's hypothesis (Assumption 3, not 2), supply the continuity step in Prop. 12 and the deferred consistency arguments, and fix the local proof and typo issues, including the step in eq. (16).
+
+## Current issue record
+
+### I000001 / version 1
+
+Originator: Theorist; stance: MAINTAIN
+Every bound requires s_i(t) to lie between RNBNE (or RNBR) and t for all t and all bidders. The only supporting data violate this: 8.7% (n=3) and 25.6% (n=6) of bids lie below RNBNE, and 8.2% and 28.2% lie below RNBR, mostly at low valuations. Section 6 judges bound 'validity' only visually, by checking that estimated bounds bracket the known uniform quantile function. No quantitative test, confidence set, or sensitivity analysis to a fraction of violators is given. The RNBNE upper bounds are extremely wide (diverging at the top), so their 'validity' is nearly automatic. The RNBR restriction is endorsed on the basis of the same sample on which the bounds are then validated. Evidence for it comes from a single pooled-MBA-student study with uniform values and n=3,6. Transfer to field settings (experienced firms, asymmetric bidders, stakes) is asserted from suggestive evidence only. Hence 'experimental findings' as identifying restrictions is better supported for RNBNE than for RNBR, and the premise is not shown to be robust to its own documented violations.
+The method assumes everyone overbids at every valuation, but a quarter of the six-bidder bids in the paper's own data do not. The paper shows the bounds still look fine in one data set but does not test this carefully or show how much violation the bounds can tolerate.
+Severity: 5.5; confidence: 6.8
+Late: False; later valid response opportunities: 4
+
+### I000002 / version 1
+
+Originator: Theorist; stance: MAINTAIN
+The abstract and introduction state that the bounds on valuations, seller payoff and optimal reserve are consistent with all overbidding models and remain valid under bidder heterogeneity. For the profit and reserve bounds this is not shown. (a) They require Assumption 2/3, a specific ODE form with weakly increasing λ and H independent of r, which excludes level-k (as acknowledged) and generally MaxMin, so 'all models of overbidding' is too strong. (b) Under heterogeneity the paper proves only the lower profit bound and the valuation bounds. The profit upper bound, and hence any bound on the optimal reserve, is only 'conjectured' and supported by one simulation. (c) The proof of Proposition 11(2) says the lower bounds come from truthful bidding and 'remain valid under rationality'. But the lower bound s(t,r) ≥ s(t,0) derives from Assumption 2 applied to a common strategy. Under heterogeneity, counterfactual bids could fall below the baseline unless the per-type monotonicity is assumed. The mapping from the mixture bid quantile b_n(α) to bidder-level counterfactual bids is also not spelled out, because bid rank no longer equals valuation rank.
+The reserve-price and profit results are advertised as holding for any overbidding model and for bidders who differ from each other, but the proofs only cover some of this. The upper profit bound, which is needed for the reserve-price result, is not proved with different bidder types.
+Severity: 5.5; confidence: 7.3
+Late: False; later valid response opportunities: 4
+
+### I000003 / version 2
+
+Originator: Theorist; stance: NARROW
+Under EP, the upper bound (9) is sharp by construction (take v_m=q for every m). Sharpness is nevertheless not established for (i) the EP lower bound max_n b_n, which the proof justifies only by saying truthful bidding 'cannot be ruled out for some n'. Feasibility of v=max_k b_k also requires β_m(v) ≤ b_m for every other m, which need not hold. (ii) The SIV upper bound (10) and lower bound, where one must construct valuations v_m, nondecreasing in m, with b_m ≤ v_m, v_m ≥ q for m≥n and v_m ≤ q for m≤n, and β_m(v_m) ≤ b_m. The constraint set does not imply this, because candidates such as max_{k≤m} b_k need not satisfy RNBNE overbidding for m. When such constructions fail, the identified set is empty and the model is rejected. The paper never states non-emptiness conditions or the testable restriction they imply, and the proofs of Props 7–10 are brief or omitted.
+When several auction sizes are combined, the claim that the lower bounds (and the SIV upper bound) are the tightest possible is not proved. The check that every auction size is consistent with the assumptions is missing. The bounds may still be valid, but the paper should say so and state when the data would contradict the assumptions.
+Severity: 3.5; confidence: 5.5
+Late: True; later valid response opportunities: 0
+
+### I000004 / version 1
+
+Originator: Theorist; stance: MAINTAIN
+The proof of Proposition 1(2) has errors. (i) It concludes ¯v_n(1−η) ≥ ˜q(α) = y/(4η), but the constructed ˜q equals b_n at α=1−η and only rises toward 2M at α=1, so the bound is obtained at the wrong point. A correct argument would evaluate at an interior point such as 1−η/2 with an adjusted constant. (ii) The bound in (16), 2M(1−η)^{-(n−1)}[1−(1−η)^{n−1}] ≤ 2M/(1−η) − 2M, holds with equality only for n=2. For n>2 the left side is approximately (n−1)y, not y, so the construction needs M rescaled by n−1. (iii) The claimed strict inequality ¯v_n(α) < b_n(1)/(1−α) in 1(1) relies on 1−α^{n−1} > 1−α, which fails for n=2, and only a weak bound q(α) ≤ b_n(1)/(1−α^{n−1}) is shown. The qualitative result (bounded for α<1, divergent at the top) very likely survives with different constants, but the proof as written does not establish it. In addition, the consistency claim of Proposition 12 rests on the assertion that sup_{q∈Θ_R(b)} q(α) is continuous in b under the sup norm, which is stated without proof, although the constraint set depends delicately on b near α=0 and α→1.
+A key proof contains an index mistake and a step that only works for two bidders. The result is probably right but needs a corrected proof. The consistency of the estimator also depends on a continuity property that is asserted but not shown.
+Severity: 3.5; confidence: 8.0
+Late: False; later valid response opportunities: 4
+
+### I000005 / version 1
+
+Originator: Theorist; stance: MAINTAIN
+The estimation section does not provide inference, although the object is a set-valued bound. Confidence sets are deferred to a reference, and no rates or distribution theory are given. Consistency for the RNBR estimator and for the n-variation estimators is said to follow 'following GPV' and 'similar results can be established' without argument. The GPV-type inverse estimator involves kernel density estimates and boundary problems, and the sup-based ¯v is sensitive near α→1 (where it diverges) and near α=0 (where β_n and b_n nearly coincide), so small estimation error in b_n may translate into large errors. The empirical bounds in Figures 7–9 and the reserve-price sets (e.g., [0,16.6], {0}) are therefore reported as point estimates without uncertainty. This undermines statements such as 'the optimal reserve price can be determined exactly', which are based on point-estimated bounds.
+The paper reports bounds and reserve-price ranges from small samples but gives no margin of error, so the strong statements about ruling out reserve prices cannot be properly judged.
+Severity: 4.0; confidence: 7.0
+Late: False; later valid response opportunities: 4
+
+### I000006 / version 1
+
+Originator: Theorist; stance: MAINTAIN
+The paper favors RNBR over RNBNE partly because it 'tends to yield tighter bounds'. But under symmetry (Proposition 4) RNBR overbidding is a strictly stronger restriction, so tighter bounds are mechanical, not a robustness advantage. Whether RNBR overbidding is equally defensible rests on one pooled-sample comparison (and on an unpublished note for the claim that the two restrictions 'go hand in hand' across models). The heterogeneity-case counterexample shows the restrictions are not nested, which complicates the 'equally prevalent' argument. The RNBR bound also uses the pooled bid density in the GPV inverse, which is a noisier object than the bid quantile.
+The tighter bounds from the second restriction come from assuming more, not from learning more, so that is not a reason to prefer it.
+Severity: 3.0; confidence: 6.3
+Late: False; later valid response opportunities: 4
+
+### I000007 / version 1
+
+Originator: Theorist; stance: MAINTAIN
+Section 6 concludes that for n=6 'all reserve prices above 0 can be ruled out' and that 'the optimal reserve price can be determined exactly'. The seller's value c used in the application is not reported. The profit and reserve bounds hinge on Assumption 2, a counterfactual that cannot be validated in the data because no reserve prices appear in the experiment. Section 6 checks validity only for valuation quantiles. With values known to be U[0,30] and c=0, the risk-neutral benchmark optimum would be 15, a benchmark the authors could report against to help interpret the result. The sharp contrast between n=3 ([0,16.6]) and n=6 ({0}) is not explained.
+The claim that no reserve price helps with six bidders depends on counterfactual assumptions that cannot be checked in this data, and the paper does not say what it assumes about the seller's own value or compare to the known benchmark.
+Severity: 3.0; confidence: 4.5
+Late: False; later valid response opportunities: 4
+
+### I000008 / version 1
+
+Originator: Econometrician; stance: MAINTAIN
+The paper reports estimated bounds with no measure of sampling uncertainty. The upper-bound estimator for RNBR uses a kernel density estimate of g_n at the sample quantiles. The EP bounds take a minimum or maximum over n of noisy estimates, which is biased in finite samples and can make bounds look tighter and 'valid' by chance. Consistency is stated only for the RNBNE sieve estimator. The consistency proof for the sieve estimator asserts continuity of the map b_n → sup q(α) in sup norm without proving it, and the profit-bound consistency is only sketched. Consistency for the RNBR and varying-n estimators is deferred ('can be established'). Confidence sets are explicitly not pursued. Bids are pooled across rounds and subjects, and the same subject-valuation appears in both n=3 and n=6, so independence is not credible. Without inference, statements such as 'bounds are valid' and 'for n=6 all reserve prices above 0 can be ruled out' compare point estimates of bounds, and the reserve-price exclusion could reverse with sampling noise.
+The paper gives bounds but never says how precise they are, so the headline findings (e.g. the best reserve price is exactly zero for six bidders) could change with sampling noise.
+Severity: 6.5; confidence: 7.5
+Late: False; later valid response opportunities: 4
+
+### I000009 / version 1
+
+Originator: Econometrician; stance: MAINTAIN
+The 'validity' evaluation rests on one lab dataset and graphical inspection that the known uniform quantile lies inside the estimated bounds. Population-level numerical examples are shown, but no repeated-sample simulations. The identifying restriction is violated by 8.2% of bids at n=3 and 28.2% at n=6 (RNBR), and 8.7% and 25.6% (RNBNE). The paper shows that the aggregate bounds nonetheless contain the truth but gives no condition for when such violations preserve validity. It also gives no sensitivity analysis, e.g. letting a fraction of bidders not overbid. The RNBNE upper bound diverges near α=1, so containment there is vacuous. Also, a single containment check cannot show that the bounds are valid in general. The manuscript does not report how the 'overbidding relative to RNBR' shares were computed, which requires a density estimate.
+Showing that the bounds happen to contain the truth in one experiment is weak evidence that the method is reliable, especially when a quarter of the bids break the assumption.
+Severity: 5.5; confidence: 7.0
+Late: False; later valid response opportunities: 4
+
+### I000010 / version 1
+
+Originator: Econometrician; stance: MAINTAIN
+The profit and reserve-price results rely on Assumptions 2/3 on counterfactual bidding under a reserve (common λ_n, H_n; λ increasing, λ'≥1, H≥1; beliefs H_n unchanged under r). These are not implied by the experimental overbidding regularity that motivates the paper, and the claim that most overbidding models satisfy them rests on an unpublished companion note. The empirical section uses data with no reserve-price variation. Figures 8 and 9 therefore compute bounds that are never compared with any realized counterfactual revenue. The 'validity' evaluation covers only valuation bounds. The reserve-price conclusion (r=0 optimal for n=6, [0,16.6] for n=3) stands on assumptions and strong restrictions (RNBR + EP + Assumption 3) that are not validated.
+The advice on reserve prices depends on extra assumptions about how bidders would react to a reserve, which the experiments don't support and which the paper never checks.
+Severity: 6.0; confidence: 6.5
+Late: False; later valid response opportunities: 4
+
+### I000011 / version 1
+
+Originator: Econometrician; stance: MAINTAIN
+The abstract states that the bounds 'remain valid if different bidders employ different bidding strategies' and are 'consistent with RNBNE and all models of overbidding'. Prop 11 establishes this only for the valuation bounds and the profit lower bounds. For the profit upper bounds, which underlie the reserve-price results, it is an unproven conjecture supported by simulations. The lower bounds under EP/SIV additionally require s_{n,i}(·,r) ≥ σ_n(·,r) for all r. The profit analysis excludes level-k, and the rationality restriction (no bids above value) is verified only in one dataset.
+The abstract claims more robustness than the paper proves, especially for the profit and reserve-price results.
+Severity: 4.0; confidence: 7.5
+Late: False; later valid response opportunities: 4
+
+### I000012 / version 2
+
+Originator: Econometrician; stance: NARROW
+The paper favors RNBR over RNBNE overbidding because it yields tighter bounds, connects to GPV, and is 'equally prevalent' in the data. Under a common strategy, Prop 4(3) makes RNBR overbidding the stronger restriction, so tighter bounds are expected mechanically and are not evidence for it. The data, however, are heterogeneous. There the paper itself says neither restriction implies the other, so the tightness ranking has no clear interpretation, and the trade-off between assumption strength and tightness is never discussed. The prevalence evidence is a single-dataset comparison with no sampling uncertainty, and the manuscript does not say how the RNBR shares (which require a kernel density estimate) were computed. The differences are small and of mixed sign: 91.8% vs 91.3% at n=3 and 71.8% vs 74.4% at n=6 above the benchmarks. They cannot rank the restrictions empirically. The recommendation of RNBR should be presented as a choice of a stronger, GPV-linked restriction for tighter bounds, not as an empirically superior one.
+The second restriction gives tighter bounds partly because it assumes more. The small differences in how often the data satisfy each restriction come without margins of error and do not settle which is better.
+Severity: 4.0; confidence: 6.0
+Late: True; later valid response opportunities: 0
+
+### I000013 / version 1
+
+Originator: Econometrician; stance: MAINTAIN
+The headline premise that lab overbidding and rationality can serve as identifying restrictions for field data is not examined. The evidence consists of student lab subjects with randomly assigned valuations. The paper itself notes that overbidding cannot be detected in field data without additional restrictions and cites only suggestive field evidence. There is no discussion of when lab regularities (e.g., sensitivity to feedback, stakes and experience) can be expected to transfer. The title and abstract speak of 'robust inference' without conditioning on this extrapolation.
+The method is robust only if the lab finding of overbidding also holds in real-world auctions, and the paper does not test or discuss this enough.
+Severity: 4.0; confidence: 6.0
+Late: False; later valid response opportunities: 4
+
+### I000014 / version 1
+
+Originator: Historian; stance: MAINTAIN
+The abstract states that 'these bounds [on the valuation distribution, the seller's payoff function, and the optimal reserve price] ... remain valid if different bidders employ different bidding strategies'. Prop. 11 supports this only for the valuation bounds (Props. 1, 5, 7, 9). The profit upper bounds are explicitly not established ('We were not able to establish general results for the upper bound of the profit function, but we conjecture...'). The profit lower bound in Props. 3 and 6 is said to follow from 'truthful bidding, which remain valid under rationality'. However, the proof of Prop. 3 shows the lower bound requires the counterfactual restriction s_n(t,r) ≥ s_n(t,0) derived from Assumption 2, which is not implied by rationality alone. The lower bounds in Props. 8 and 10 additionally need s_{n,i}(·,r) ≥ σ_n(·,r) for all r. The simulation supporting the conjecture uses three CRRA types, all inside the class that satisfies Assumption 2 by construction. It therefore offers little independent support. Reserve-price bounds, the paper's main policy output, are thus not shown robust to heterogeneity.
+The claim that all the bounds, including profit and reserve-price bounds, survive differences in how bidders behave is proved only for the valuation bounds. For profits it is partly a conjecture, checked on examples built from the same family of models the assumptions describe.
+Severity: 5.5; confidence: 7.0
+Late: False; later valid response opportunities: 4
+
+### I000015 / version 1
+
+Originator: Historian; stance: MAINTAIN
+The title and abstract present the contribution as using experimental findings as identifying restrictions. The profit and reserve-price results depend on Assumptions 2 and 3, which are not experimental findings. They are structural restrictions on counterfactual bidding under a reserve price. They impose a common λ_n and H_n across reserve prices, weakly increasing λ_n, and (for the tighter RNBR case) λ'≥1 and H≥1. Their credibility is supported only by the assertion that most models satisfy them, with details deferred to the unpublished Grundl and Zhu (2019) note. The paper also concedes the level-k model violates Assumption 2 and MaxMin does not generally overbid. The Dyer–Kagel–Levin data, as described, contain no reserve-price variation, so no counterfactual-bidding assumption is tested. Fig. 8 plots only RNBNE and RNBR bounds with no benchmark for true profit. The Sec. 6 claim that the n=6 optimal reserve price is 'determined exactly' and that 'weakening the identifying restrictions does not come at the expense of ... precise policy recommendations' is therefore conditional on untested assumptions in a setting where the profit gain from any reserve is small.
+The reserve-price results rest on extra assumptions about how bidders would behave with a reserve price. These are not experimental findings and are not tested in the data used. The 'exact' answer for six bidders is only as good as those assumptions.
+Severity: 5.5; confidence: 6.5
+Late: False; later valid response opportunities: 4
+
+### I000016 / version 1
+
+Originator: Historian; stance: MAINTAIN
+The 'validity' evidence for the identifying restrictions is in-sample, informal and narrow. The same Dyer–Kagel–Levin dataset (n=3,6, student subjects, uniform values) is used to motivate the restrictions (Sec. 2) and to 'check' the bounds (Sec. 6). Validity is judged by eye from Figs. 7–8, with no sampling uncertainty (confidence sets are deferred, footnote 19). Sec. 2 shows that 8.7% (n=3) and 25.6% (n=6) of bids fall below RNBNE, and 8.2% and 28.2% below RNBR. The identifying assumption is stated at the individual level for all valuations. The paper does not explain why the bounds survive, which presumably depends on a weaker distribution-level (stochastic dominance) condition on the pooled bid distribution. It gives no formal condition, test or sensitivity analysis for partial violation. The paper's preference for RNBR rests on its claim of being 'equally prevalent' in the experimental data, but that rests on this one dataset. How RNBR (a kernel-based GPV object) was computed in Sec. 2 is not described. Repeated bids from the same subjects are treated as independent. The generalization to 'experimental findings' and to field applications is not established.
+The assumptions are checked on the same single lab dataset that inspired them, by looking at graphs, without any statistical uncertainty. The authors observe that many bids actually violate the assumptions but never state when this is harmless.
+Severity: 5.5; confidence: 6.5
+Late: False; later valid response opportunities: 4
+
+### I000017 / version 2
+
+Originator: Historian; stance: MAINTAIN
+Two positioning weaknesses remain. (i) Key supporting claims are outsourced to an unpublished mimeo (Grundl and Zhu 2019): that RNBNE and RNBR overbidding 'go hand in hand in most models', that Assumption 3 suffices for RNBR overbidding, and which models satisfy Assumption 2. Other foundations (Gimenes and Guerre 2016 for the bid-quantile formula; Grundl and Zhu 2016 for EP) are also unpublished or discussion papers, so the reader cannot check them from the manuscript. (ii) The statement that overbidding relative to RNBR 'has not been considered in the experimental literature' is an unqualified negative claim with no supporting review in the text. It is also the paper's main justification for treating RNBR as an experimentally grounded restriction. The hedged 'first paper to use experimental findings as identifying restrictions' claim is a narrow and plausibly defensible statement and is not disputed here.
+Several important supporting facts are taken from an unpublished note rather than shown in the paper. The claim that the experimental literature never looked at the second restriction is asserted without a literature check.
+Severity: 3.0; confidence: 5.0
+Late: True; later valid response opportunities: 0
+
+### I000018 / version 1
+
+Originator: Historian; stance: MAINTAIN
+The paper favors the RNBR restriction partly because it 'tends to yield tighter bounds'. By Prop. 4 and Sec. 3.2, under a common bid function RNBR overbidding is a stronger restriction than RNBNE overbidding. Tighter bounds are then a mechanical consequence of the stronger assumption, not evidence that RNBR is preferable. In heterogeneous data, where the paper says neither is stronger, the Sec. 6 tightness ranking has no clear interpretation, and the supporting 'equally prevalent' evidence (71.8% vs 74.4% at n=6) is a single-dataset descriptive comparison. The tradeoff between assumption strength and bound tightness is not discussed.
+Tighter bounds under RNBR come from a stronger assumption, so tightness alone is not a reason to prefer it.
+Severity: 3.0; confidence: 5.8
+Late: False; later valid response opportunities: 4
+
+### I000019 / version 2
+
+Originator: Historian; stance: NARROW
+Formal statements on the variation-in-n and estimation side are inconsistent or incomplete. (i) Prop. 10 assumes only Assumption 2, but its upper bound uses σ̃_n, whose dominance over b_n (Lemma 3, Prop. 6) requires Assumption 3 (λ' ≥ 1, H ≥ 1). The hypothesis is too weak for the stated bound. (ii) The proof of Prop. 12 asserts that sup_{q∈Θ_R(b)} q(α) is continuous in b under the sup norm without proof. This is non-trivial because b enters the constraint set on both sides, and the consistency of the upper-bound and profit-bound estimators depends on it. (iii) Consistency for the RNBR and varying-n estimators is only said to be 'established similarly', and GPV-type kernel estimators need boundary trimming and smoothness conditions that are not stated. (iv) The lower profit bound π_n(r) is written with the unknown v_n^{-1}(r) but plugged in with estimated b-based objects without comment. Items on the Sec. 4.2 sentence and the strictness wording are minor presentation points.
+One result is stated under assumptions too weak for its proof. A key continuity step behind the estimator's consistency is asserted, not shown. Consistency for the other estimators is promised but not argued.
+Severity: 3.8; confidence: 6.5
+Late: True; later valid response opportunities: 0
+
+### I000020 / version 2
+
+Originator: Theorist; stance: NARROW
+For c=0 (the setting of Section 4.3; Section 6 does not state c) and ṽ a proper distribution with positive density near 0, the RNBR upper bound π̃_n(r) is the revenue of the RNBNE under ṽ with reserve r (Prop 6). It satisfies π̃_n(0)=π_n(0), and its marginal gain at r=0 is positive but only of order r^n, since n−1 other bidders must exceed r. Hence π̃_n(r)>π_n(0) for small r>0, and r=0 cannot be the only reserve surviving the rule-out test in population. No regularity is needed beyond positive density, and the argument is cleanest for the RNBR-only bound. For the EP bound, π̃^EP_n uses min{ṽ^EP, σ̃_n}, so this population claim is a plausibility argument that needs verification. If it holds, the reported n=6 set {0} must reflect plug-in error: the estimator sets b̂^c(0)=y_1>0 although the bound formulas assume b_n(0)=0 (footnote 18), and kernel boundary bias affects ĝ_n near α=0. Any bias of the same order as the true gain, at most about $0.07 on revenue of roughly $25 for U[0,30] and n=6, can flip the ranking. Without a confidence set for the reserve set, a boundary-robust estimator, or a statement of c, 'determined exactly' is not supported.
+If the seller values the good at zero, the paper's own upper bound implies a very small reserve price should still be possible with six bidders, so saying only zero survives is likely an artefact of estimation near the lowest bids. This depends on the seller's value, which the paper does not state.
+Severity: 4.5; confidence: 5.5
+Late: True; later valid response opportunities: 0
+
+### I000021 / version 1
+
+Originator: Historian; stance: MAINTAIN
+The paper presents its restriction as an 'experimental finding' and as the analogue of the Haile–Tamer behavioral restrictions. The lineage does not match the object used. The experimental literature the paper cites documents overbidding relative to RNBNE as a central tendency, and Section 2 itself notes underbidding at low valuations as 'common in the experimental literature' (Kagel and Levin 2010). The identifying restriction is a universal inequality: every bidder, at every valuation, bids weakly above RNBNE (or RNBR) and weakly below value. Rationality (bid ≤ value) is the part that holds in the data. The overbidding half is a pointwise, individual-level extrapolation of an average regularity. In the only dataset used, 8–28% of bids violate it. The relevant 'finding' for RNBR is, by the paper's own account, not an established experimental finding. The paper says the experimental literature has not considered it, and the evidence is one pooled comparison. The title and the 'close in spirit to Haile and Tamer' framing therefore overstate how well the restriction is established. The paper does not distinguish an a priori behavioral restriction from an empirical regularity with known exceptions, and does not say what the bounds are if the regularity holds only in distribution or on average.
+The paper says it uses a lab finding as its assumption. The lab finding is that bids are usually above the risk-neutral prediction. The assumption is that every bid at every valuation is. The paper's own data and cited literature show this is often false at low valuations.
+Severity: 4.2; confidence: 6.5
+Late: False; later valid response opportunities: 2
+
+## Availability and diagnostics
+
+
+## Usage
+
+Calls: 14; attempts: 16
+
+Total tokens: 1775268
+
+Estimated cost: unavailable
+
+Full evidence, earlier versions, arguments and raw attempts are in result.json and the referenced artifacts.

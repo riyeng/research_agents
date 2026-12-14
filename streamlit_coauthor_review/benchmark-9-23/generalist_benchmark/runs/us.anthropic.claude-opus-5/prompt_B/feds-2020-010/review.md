@@ -1,0 +1,130 @@
+# Referee Report
+
+**Manuscript:** "Bias in Local Projections" (FEDS 2020-010)
+**Authors:** Edward P. Herbst and Benjamin K. Johannsen
+
+---
+
+## 1. Summary
+
+The paper argues that impulse responses estimated by local projections (LPs) suffer from substantial small-sample bias when the dependent variable is highly persistent, and that the sample sizes typical of the applied LP literature are small enough for this bias to matter materially.
+
+The contribution has four components:
+
+1. **A meta-survey** (Section 2) of the 100 "most relevant" Google Scholar citations to Jordà (2005), of which 71 implement LPs empirically. The authors record the time-series length $T$ used in the main specification and report a median $T \approx 95$, well below the $T \in \{300, 496\}$ used in Jordà's own Monte Carlos.
+
+2. **Monte Carlo evidence** (Section 3.1) using AR(1) with $\rho = 0.99$ and AR(2) with $(\rho,\psi) = (0.99, 0.4)$, in an idealized setting where the shock $\varepsilon_t$ is observed and i.i.d. The LP estimator is shown to be severely biased toward zero, with bias increasing in $h$; including the correct lagged controls helps at short horizons only.
+
+3. **An analytical bias approximation.** Taking a first-order Taylor expansion of the OLS ratio (eq. 4) around the expectations of its numerator and denominator, the authors obtain
+$$E[\hat\theta_{h,LS}] - \theta_h \approx -\frac{1}{T-h-1}\sum_{j=1}^{T-h-1}\Big(1 - \frac{j}{T-h}\Big)(\theta_{h+j} + \theta_{h-j}) \tag{6}$$
+The bias at horizon $h$ is a weighted average of the *entire* population IRF — hence the memorable point that finite-sample LPs are "not local." This is used to construct a bias-corrected estimator $\hat\theta_{BC} = (I - M_{T,H})^{-1}\hat\theta_{LS}$ (eq. 9), and to explain why the block bootstrap of Kilian and Kim (2011) fails to remove the bias (it destroys cross-block autocovariance, which is exactly the information the bias depends on). Appendix A generalizes (6) to the case with controls, yielding an extra pre-multiplying matrix $\Psi_h$ (eq. 26). Sections 4 and 5 show the same expression carries over to fixed-effects panels (so that $I \to \infty$ does not help) and to IV/LP-IV.
+
+4. **An application** to Romer–Romer shocks, 1969:Q1–2008:Q4, where the bias correction shifts the inflation response down by roughly 15 bp on average and shrinks the peak output decline by nearly 1 pp.
+
+---
+
+## 2. Assessment
+
+### 2.1 Importance and originality of the question
+
+The question is genuinely important and timely. LPs have become the workhorse for IRF estimation with external instruments/measured shocks, and the profession has largely treated them as a "safe," assumption-light alternative to VARs. The observation that the *sample sizes at which LPs are actually used* are far smaller than those at which their properties were originally studied is a valuable and under-appreciated point. The derivation in (6) — that the bias at horizon $h$ is a weighted average of the whole population IRF — is, as far as I am aware, new and is the paper's most attractive intellectual contribution. It is a clean, interpretable result with an immediate practical corollary: for a monotone or hump-shaped IRF the bias is toward zero at *every* horizon, so LP estimates systematically understate dynamic effects.
+
+That said, the originality should be positioned more carefully. Kilian and Kim (2011) already document poor finite-sample performance of LPs; Nickell (1981) is the classic reference for panel dynamic bias; Kendall (1954) and Shaman–Stine (1988) are the classic references for autocorrelation bias. The genuinely new elements are (i) the closed-form horizon-interdependence result, (ii) the diagnosis of why block bootstrapping fails, (iii) the meta-survey documenting the relevance of small $T$, and (iv) the bias-corrected estimator. These should be foregrounded more sharply, and the paper should be explicit that the *existence* of bias is not the news — the *structure* of the bias is.
+
+### 2.2 Relation to the literature
+
+Coverage of the LP literature is thorough (Appendix C is a genuine service). However, two important connections are thin:
+
+- **Plagborg-Møller and Wolf (2019)** is invoked twice (p. 2, p. 20) to argue that researchers should prefer VARs because LPs and VARs "estimate the same impulse responses." This is a population equivalence result; it says nothing about finite-sample bias rankings. A VAR IRF at horizon $h$ is a nonlinear function of estimated AR coefficients that are themselves downward-biased in persistence, so VAR IRFs are also biased in small samples — indeed this is precisely why Kilian (1998) exists. The paper never compares the finite-sample MSE (or even bias) of LP vs. bias-corrected VAR IRFs in the same DGP. Without such a comparison, the central policy recommendation of the paper (see Conclusion, p. 20: "other time series models... such as VARs... may be better alternatives") is asserted rather than demonstrated. **This is my single most important substantive request.** A simple addition to the Monte Carlo — estimate an AR(p)/VAR by OLS, apply Kilian (1998) bootstrap-after-bootstrap bias correction, and plot $E[\hat\theta]$ alongside the LP and bias-corrected LP curves — would either substantiate or refute the paper's headline recommendation at modest cost.
+
+- The **LP literature on efficiency and small-sample correction** is under-engaged. Lusompa (2019) appears only in a footnote (fn. 5, p. 7), and Barnichon and Brownlees (smooth LPs) appears only in Appendix C, never in the text. Smoothing/shrinkage across $h$ is an obvious alternative response to the very problem the paper identifies (bias and imprecision at long horizons), and deserves at least a paragraph of discussion.
+
+- There is no discussion of the **direct vs. iterated multistep forecasting literature** (e.g., Marcellino–Stock–Watson type comparisons), which is exactly the bias/variance trade-off at issue here, nor of the long-standing literature on bias in direct multistep regressions. I do not insist on specific citations, but the framing would benefit from acknowledging that "LP vs. VAR" is a special case of "direct vs. iterated," where the received wisdom is that the direct approach trades variance for robustness to misspecification.
+
+### 2.3 Validity of the conceptual argument
+
+The core derivation is, I believe, correct but the paper is insufficiently transparent about what drives it, and the framing risks misleading readers.
+
+**(a) The bias is a demeaning artifact, and this should be stated plainly.** Equation (4) defines the estimator with an intercept, i.e., with sample demeaning of both $\varepsilon_t$ and $y_{t+h}$. Because $\varepsilon_t$ is i.i.d. and orthogonal to the past of $y$, the *only* source of bias in the no-controls case is that $\widehat{\text{cov}}$ subtracts the product of sample means, and $\bar\varepsilon$ is correlated with $\overline{y_{+h}}$ through the whole IRF. This is exactly why (6) involves the entire $\{\theta_j\}$: the sample mean of $y$ loads on all past shocks. The paper gestures at this in footnote 7 but never says it in the text. Stating it explicitly would (i) make the result far more intuitive, (ii) clarify that the "non-locality" is a statement about estimating the intercept, not about some deep failure of the projection idea, and (iii) immediately raise the question in (b).
+
+**(b) What happens without an intercept, or with known mean?** If the regression omitted the constant (or if one demeaned using the full sample rather than the $T-h$ subsample), how much of the bias survives? Since the authors' DGPs have zero mean by construction, this is a trivial simulation to run and it is essential for interpreting the result. If most of the bias disappears without the intercept, then the practical message changes considerably — it becomes a warning about demeaning short, highly persistent series, not about LPs *per se*. Conversely, if the bias survives, the result is much stronger than currently argued. The reader cannot tell, and this is a serious gap.
+
+**(c) Stationarity vs. $\rho = 0.99$.** The derivations assume strict covariance stationarity (stated on pp. 8, 13, 17), and the simulations initialize $y_0$ from the unconditional distribution (fn. 3). But with $\rho = 0.99$ and $T = 50$, the unconditional variance is $1/(1-0.99^2) \approx 50$, so $y_0$ has a standard deviation of about 7 while the innovation standard deviation is 1. The simulated data are essentially realizations of a near-unit-root process dominated by an enormous initial condition. Two concerns follow. First, near-unit-root asymptotics (local-to-unity) are the relevant approximation here, and the $O(T^{-1})$ Taylor expansion may be delicate; the authors should verify that the terms they discard (p. 9) are genuinely negligible when $\rho T$ is not small. Figure 4 offers reassurance that the approximation tracks the Monte Carlo mean, which is helpful, but it does not establish that the discarded terms are small *because* they are $O(T^{-1})$ rather than by coincidence. Second, and more importantly for applied readers, results for $\rho = 0.99$ with $T=50$ are close to a knife-edge case. The appendix results for $\rho = 0.95$ and $0.90$ (Figures B.1–B.4) are essential and should be promoted into the main text or at least summarized numerically there. At $\rho = 0.90$, the with-controls bias in Figure B.3 looks modest at short horizons; readers deserve a clear statement of where in $(\rho, T, h)$ space the problem is first-order and where it is second-order. A table reporting, say, relative bias at $h = 4, 8, 12$ for a grid of $\rho \in \{0.8, 0.9, 0.95, 0.99\}$ and $T \in \{50,100,200,400\}$ would be far more useful to practitioners than the current sequence of figures.
+
+**(d) "Not local" is rhetorically effective but potentially over-claimed.** Equation (6) shows the *bias* at $h$ depends on $\theta$ at all horizons. The estimator itself remains a horizon-$h$ projection; the population object is local. I would soften the framing on p. 2 and p. 20 accordingly, or at least make explicit that "non-local" refers to the finite-sample bias, not the estimand.
+
+**(e) The choice of $H$ and the properties of $\hat\theta_{BC}$.** The paper is candid that there is no theory for choosing $H$ (p. 11) and simply sets $H = 20, 25, 50$ for $T = 50, 100, 200$. Several issues:
+- The bias correction requires $(I - M_{T,H})^{-1}$. The authors assert the maximum eigenvalue of $M_{T,H}$ is less than one for $H < T-1$ (p. 11) but provide no proof or reference. Since $\hat\theta_{BC}$ is an inflation of $\hat\theta_{LS}$, and the inflation factor can be large when $H$ is large relative to $T$, the variance of $\hat\theta_{BC}$ may be substantially higher than that of $\hat\theta_{LS}$. **No variance or MSE results are reported anywhere in the paper.** This is a major omission: a bias correction that inflates variance by more than it reduces bias is not an improvement, and the paper's own recommendation to use it (and the empirical application in Section 6) cannot be evaluated without MSE. Please report Monte Carlo standard deviations and RMSE for $\hat\theta_{LS}$ and $\hat\theta_{BC}$ across $T$, $\rho$, and $H$.
+- Sensitivity of $\hat\theta_{BC}$ to $H$ should be shown. The empirical application uses $H = 50$ with $T = 160$, which is a large ratio; how do Figure 11's conclusions change with $H = 20, 30, 40$? The authors acknowledge "by design this choice affects the results" (p. 19) but then do not show how much.
+- Equation (7) is exact only up to the $O(T^{-1})$ approximation, so $\hat\theta_{BC}$ inherits that approximation error; the Monte Carlos in Figures 5–6 confirm incomplete correction. That is honestly reported, which I appreciate. But it raises the question of whether an iterative or simulation-based correction (e.g., indirect inference / simulated bias correction using a fitted parametric model) would do better. Worth at least discussing.
+- With controls, the correction requires $\Psi_h$ (eq. 26), which depends on unknown population objects $\Gamma_{x,0}^{-1}(\Gamma_{x,j} + \Gamma_{x,-j})$. It is not stated how the authors handle $\Psi_h$ in the with-controls Monte Carlos (Figures 5–8 are labeled "without controls") or, critically, in the *empirical application*, which does include four lags of four variables. **This must be spelled out.** If $\Psi_h$ is set to the identity in the application, the correction in Figure 11 is not internally consistent with the paper's own theory, and the reader needs to know that.
+
+### 2.4 Panel and IV extensions
+
+These are the weakest sections and, as written, do not add much.
+
+- The panel result (eq. 12) follows immediately because the DGP is i.i.d. across $i$ with identical parameters, so averaging over $i$ removes sampling noise but not bias — exactly the Nickell logic. This is correct but essentially mechanical, and the claim on p. 13/15 that "the bias is independent of the number of entities" is a consequence of a homogeneous-coefficient, independent-panel design, not a general result. The text says results "generalize to a setting where the data are correlated across entities" (p. 14) but no evidence is offered. Also, real panel LP applications typically include time effects, entity-specific trends, and cross-sectional dependence; none of these is considered.
+- The characterization of Acemoglu et al. (2019) on p. 15 ("Papers like Acemoglu et al. (2019) have argued that T as small as 40 should make the bias in panel LP estimators relatively small") is a strong attribution and should be supported with a page/section reference and a direct quotation or precise paraphrase. As stated it reads as a somewhat uncharitable summary.
+- The IV section assumes $z_t$ and $\varepsilon_t$ are both serially independent and that $z_t$ is the same dimension as $x_t$ (exact identification), and then finds an expression "identical to equation (6)." This is unsurprising given the assumptions, and it sidesteps the two things applied readers most want to know about LP-IV in small samples: (i) weak-instrument behavior — a just-identified IV estimator with a weak instrument has a non-existent or badly behaved mean, so a bias expansion around $E[\widehat{\text{cov}}(z,\varepsilon)]$ is questionable; and (ii) the case where $z_t$ is itself persistent (as many narrative/high-frequency instruments are). The section as written should either be substantially developed or trimmed to a remark, with the caveats stated.
+
+### 2.5 The meta-survey (Section 2)
+
+I find this section valuable in motivation but methodologically loose, and since the entire premise of the paper rests on "$T$ is small in practice," it deserves more care.
+
+- "100 most relevant papers citing Jordà (2005) on Google Scholar" is not a reproducible sampling frame; Google Scholar relevance rankings change over time and are not transparent (the paper acknowledges the ingredients but not the instability). Consider supplementing with a defined universe (e.g., all LP applications in a set of journals over a window) or at least reporting the search date, query, and full inclusion/exclusion decisions in a replication appendix.
+- The choice to code unbalanced panels at the *maximum* $T$ is defended as conservative (p. 4), and I agree it biases against the paper's thesis. Good. But the reader is given only a histogram and a median. Please report the full distribution (quartiles, min/max), the split between panel and single-country studies, the split between annual/quarterly/monthly frequency, and the distribution of the *maximum horizon $H$ actually used*. The last is directly relevant: the paper's message is about bias at moderate $h$ relative to $T$, so the empirically relevant object is $H/T$, not $T$ alone.
+- Figure 1's y-axis label appears corrupted ("srepaP" — presumably "Papers" rendered backwards) and the histogram has no bin-width information.
+- The claim that monthly data will not help because monthly series "are likely to be more persistent" (p. 5) is plausible but asserted. Since $\rho^{1/3}$ for a quarterly $\rho$ maps to monthly persistence, and $T$ triples, the net effect on bias at a fixed *calendar* horizon is not obvious and is easily settled by simulation. Please do so — this is a direct and answerable question, and the answer matters for practice.
+
+### 2.6 Empirical application (Section 6)
+
+The application is illustrative rather than probative, and the paper is appropriately modest about it. Still:
+
+- Omitting confidence bands (p. 18) to "focus attention" is understandable for exposition but unsatisfying: the reader cannot judge whether a 15 bp shift in inflation or a 1 pp shift in output is large relative to sampling uncertainty. Given that the paper explicitly declines to address inference (p. 3), at minimum report the LP standard errors so the magnitude of the correction can be scaled. As it stands, "the bias correction can be large" (abstract) is unquantified relative to noise.
+- The mechanism described on p. 19 — that positive LP coefficients "beyond the horizons shown" pull the short-horizon output responses up — means the reported correction depends materially on estimated coefficients at horizons 20–50 from a $T = 160$ sample. Those coefficients are estimated from as few as 110 observations with heavily overlapping windows and are likely very imprecise. The paper asserts "our Monte Carlo evidence suggests it is beneficial to use the estimates in bias correction" (pp. 19–20), but no such evidence is actually presented for the case where the long-horizon $\theta$'s are *estimated* rather than known: Figure 4 uses *true* $\theta$; Figures 5–6 use estimated $\hat\theta_{LS}$ but report only means, not MSE, and use a DGP whose IRF is smooth and monotone/hump-shaped by construction. **A Monte Carlo that reports RMSE of $\hat\theta_{BC}$ as a function of $H$ is needed to support this claim.**
+- 1969:Q1–2008:Q4 spans the Great Inflation and the Volcker disinflation; the underlying stationarity assumption (maintained throughout the theory) is questionable for inflation over this period. A brief robustness check on a subsample, or at least an acknowledgment, would help.
+- Footnote 11 notes the specification differs from Gorodnichenko–Lee in using $y_{t+h}$ rather than $y_{t+h} - y_{t-1}$. Since the choice of left-hand-side transformation changes the persistence of the dependent variable and hence (by the paper's own logic) the bias, this deserves more than a footnote. Does the bias correction matter as much under the cumulated-difference specification that most applied papers actually use?
+
+### 2.7 Do the results support the conclusions?
+
+Partially.
+
+- **Supported:** LP point estimates are biased toward zero in small samples with persistent data; the bias grows with $h$; controls help mainly at short $h$; the bias has the closed-form structure in (6); the block bootstrap does not fix it; a large cross-section does not fix it (in the homogeneous, independent panel considered).
+- **Not supported as stated:** (i) the recommendation to prefer VARs (no VAR comparison is run); (ii) the implicit endorsement of $\hat\theta_{BC}$ for applied use (no variance/MSE evidence, no $H$-sensitivity, unclear treatment of $\Psi_h$ with controls); (iii) the claim in the abstract that bias "can be severe" as a general statement about the literature — this holds at $\rho \approx 0.99$ and moderate-to-large $h/T$, and the paper should state the boundaries of the claim more precisely, drawing on Appendix B; (iv) the parenthetical claim (p. 3) that "biased parameter estimates will typically be associated with biased estimates of standard errors" — this is plausible but is asserted with no analysis, and since inference is what applied readers actually care about, either substantiate it or drop it.
+
+### 2.8 Alternative explanations and interpretation
+
+One interpretive issue deserves emphasis. The paper frames LP bias as a defect of LPs. But an alternative reading is that the paper has identified a *general* small-sample problem in estimating dynamics from short, near-unit-root series — one that will afflict any estimator, including VARs and bias-corrected VARs, in some form. The relevant question for a practitioner is not "is LP biased?" (all estimators are) but "which estimator has lowest MSE / best-calibrated inference in my $(\rho, T, H)$ region?" The paper as currently written answers the first question and only gestures at the second. Reframing along these lines — and adding the VAR comparison and MSE metrics — would substantially raise the paper's value and, I think, its eventual citation impact.
+
+### 2.9 Clarity, organization, presentation
+
+The paper is short, readable, and well-organized; the logic flows naturally from survey → Monte Carlo → theory → correction → extensions → application. The writing is generally crisp. Specific issues:
+
+- **Notation slip:** Figures 5–8 have captions referring to "$\hat\beta_{BC}$," "$\hat\beta_{LS}$," and "$\beta$" while the text and axes use $\hat\theta$. Section 4.1 refers to $\{\theta_h\}_{h=1}^H$ (p. 15) where elsewhere the index runs from $0$. Please harmonize.
+- Footnote 4 is attached to both eq. (3) and eq. (10) (p. 14), with the second occurrence orphaned; the panel version needs its own note.
+- Equation (17) in Appendix A: the middle line writes $\left(\frac{1}{T-h}\sum x_t\right)^2$ where the outer-product $\left(\frac{1}{T-h}\sum x_t\right)\left(\frac{1}{T-h}\sum x_t\right)'$ is meant. Similarly the last line writes $\widehat{\text{cov}}[x_t, y_t]$ where $\widehat{\text{cov}}[x_t, y_{t+h}]$ is intended, and $\hat\beta_{h,LS}$ appears with $y_t$ rather than $y_{t+h}$ in the first display. Please check the appendix algebra carefully; also verify the upper summation limit in (20) and (22) ($T-h$ vs. $T-h-1$) for consistency with (6).
+- In (20)/(22) the derivation appears to assume a scalar or symmetric structure in places; with vector $x_t$ the matrix ordering in (23)–(24) should be checked, and the assertion that (26) "nests" (6) should be verified rather than asserted.
+- Typos: "subsequentyly," "meathods" (p. 5); "asympotitcally" (p. 11); "ordinarly" (p. 13); "entitites" (pp. 15–16, twice); "appoximation" (p. 12); "the bias diminishes are short horizons" (p. 7); "with a give block" (p. 12); "the horizons show" (p. 19); "estimated impulse responses" → "estimating" (p. 20); "each variables" (p. 17); Jordà's name is rendered inconsistently ("Jorda" vs. "Jordà") throughout the text and references; "Jorda (2005)" pages are "161?182" in the bibliography.
+- Figure legends overlap the plotted lines in Figures 2, 4, 7, 8 and are hard to read; several appear to have been mangled in typesetting (e.g., Figure 4 panel (a)). Figures 5–8 and 9–10 repeat the same information across many small panels; consolidating into fewer figures plus one or two tables of numbers would improve readability and free space for the additional results requested above.
+- Section 3.4's explanation of bootstrap failure is nicely intuitive but would be strengthened by a direct calculation: compute $E[\hat\theta^*_{h}]-\hat\theta_h$ implied by the block bootstrap DGP using (6) with the block-bootstrap-implied autocovariances, and show it understates the true bias. This would turn a verbal argument into a demonstration.
+- The block length used is described only as "the same block length as Kilian and Kim (2011)" (fn. 9). State it, and show sensitivity — the argument in 3.4 implies the failure should attenuate as block length grows, which would be a nice confirmation of the mechanism.
+
+---
+
+## 3. Summary Recommendation
+
+This is a useful, well-motivated paper with one genuinely novel and elegant analytical result (eq. 6) and a clear, practically relevant message. In its current form, however, it is closer to a well-executed note than to a finished journal article, and its two principal recommendations to practitioners — use VARs instead, and/or apply $\hat\theta_{BC}$ — are not yet backed by the evidence presented.
+
+**Essential revisions (in order of priority):**
+
+1. **Add a VAR / bias-corrected-VAR comparison** in the same Monte Carlo designs, reporting bias and RMSE. Without this, the Conclusion's recommendation is unsupported.
+2. **Report variance and RMSE**, not just $E[\hat\theta]$, for $\hat\theta_{LS}$ and $\hat\theta_{BC}$, and show sensitivity of $\hat\theta_{BC}$ to $H$.
+3. **Clarify the role of the intercept/demeaning** in generating the bias, and report the no-intercept (or known-mean) case.
+4. **Map the $(\rho, T, h)$ region** where the bias is first-order, promoting Appendix B into the text and adding a numerical table.
+5. **Specify how $\Psi_h$ is handled** in the with-controls Monte Carlos and, critically, in the empirical application.
+6. **Report LP standard errors** in Figure 11 so the magnitude of the correction can be assessed against sampling noise.
+7. **Strengthen or trim** the panel and IV sections (heterogeneous coefficients, cross-sectional dependence, persistent instruments, weak instruments), and document the Acemoglu et al. (2019) attribution precisely.
+8. **Tighten the meta-survey**: reproducible sampling frame, full distribution of $T$ and of $H/T$, frequency breakdown, and a simulation settling the monthly-vs-quarterly question.
+9. Careful proofreading and correction of the appendix algebra, notation ($\beta$ vs. $\theta$), and figure typesetting.
+
+I would encourage the authors to pursue these revisions; with them, the paper would make a valuable contribution to the applied macroeconometrics literature and would be well placed at a good field journal or as a short paper in a general-interest journal.

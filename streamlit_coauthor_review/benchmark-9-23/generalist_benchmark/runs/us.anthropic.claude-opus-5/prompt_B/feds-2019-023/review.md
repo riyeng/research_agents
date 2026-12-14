@@ -1,0 +1,131 @@
+# Referee Report
+
+**Manuscript:** "How does the strength of monetary policy transmission depend on real economic activity?" (FEDS 2019-023)
+**Authors:** Horacio Sapriza and Judit Temesvary
+
+---
+
+## 1. Summary of the paper
+
+The paper asks whether the strength of the "bank credit channel" (BCC) of U.S. monetary policy varies with real economic activity. Using a merger-adjusted quarterly panel of U.S. commercial bank Call Report data for 1986–2008, the authors estimate reduced-form "continuous difference-in-differences" regressions in the tradition of Kashyap–Stein (2000), in which quarterly loan growth is regressed on four lags of the change in the effective federal funds rate, four lags of a bank-level "funding constraint" proxy (the securities/assets ratio for the *bank lending channel*, the equity/assets ratio for the *bank balance sheet channel*), their interaction, and — the paper's innovation — a triple interaction of these terms with contemporaneous real GDP growth (Equation 1, pp. 8–9).
+
+Main findings:
+
+1. The cumulative coefficient on ΔFFR × (securities/assets) is positive and significant for total, C&I, RRE, and consumer lending of "small" banks (below the 95th size percentile), but not for CRE (Tables 2–4).
+2. The triple interaction with GDP growth is negative and significant in most of these specifications, implying the channel is operative essentially only at low GDP growth.
+3. Analogous results hold for the capital ratio ("balance sheet channel"), including in market-share-weighted regressions that include the largest banks (Tables 2, 7, 8).
+4. The results are argued to survive IV treatment of GDP growth using lagged forecasts (Table 9), and disappear in a 2008–2016 sample using Krippner's shadow rate (Table 10).
+5. Auxiliary exercises use Romer–Romer residuals (Table 1A), the CBO output gap (Table 2A), and split samples by easing/tightening episodes (Tables 3A–5A).
+
+The paper's conclusion (Section 6) is that "monetary policy is more effective through the bank credit channel when it is trying to spur growth during periods of low growth, rather than in trying to cool down the economy in periods of high growth."
+
+---
+
+## 2. Assessment
+
+### 2.1 Importance and originality of the question
+
+The question — whether the potency of bank-mediated monetary transmission is state-dependent — is genuinely interesting and policy-relevant, and the financial-accelerator logic (Bernanke–Gertler–Gilchrist) does predict countercyclical external finance premia. The paper's claim to be "to our knowledge, for the first time in the literature" (p. 5) studying this is, however, overstated. There is a sizeable literature on state-dependent monetary transmission and on nonlinearities in the credit channel that the paper does not engage: e.g., work on regime-dependent/threshold VAR evidence of stronger monetary effects in recessions, the literature on state-dependent fiscal and monetary multipliers (Auerbach–Gorodnichenko-style methods), and work on asymmetric/nonlinear effects of monetary policy on credit. Balke, Garcia and Peersman-type nonlinear VAR studies, and the broader "financial conditions and monetary transmission" literature, are directly relevant. The authors should position the contribution more modestly and accurately: the novelty is the *bank-level cross-sectional* identification of state dependence, not the idea of state dependence per se.
+
+Secondary contributions — extending Kashyap–Stein through 2008, disaggregating by loan category, and weighting by market share — are useful but incremental. The CRE and RRE disaggregation partly duplicates den Haan, Sumner and Yamashiro (2007), which the authors cite.
+
+### 2.2 The conceptual argument
+
+The theoretical motivation (pp. 1–2, 10) is too thin to support the empirical design, and in places I think it is internally confused.
+
+(a) **The mechanism is asserted rather than derived.** The claim is: bank net worth is procyclical → the external finance premium is countercyclical → hence the *cross-sectional differential* response of low- vs. high-capital banks to a policy shock is larger in bad times. The first two links are standard, but the third does not follow automatically. Countercyclical *levels* of the premium need not imply countercyclical *sensitivity of the premium to the policy rate*, nor a larger *cross-bank differential*. One could equally argue that in good times abundant collateral and securitization opportunities render capital irrelevant for all banks, or, conversely, that in deep downturns even well-capitalized banks are constrained, compressing cross-sectional differences. A simple model — even a two-period partial-equilibrium bank problem with an agency-cost funding schedule whose curvature depends on aggregate conditions — would discipline the sign predictions and, importantly, make clear what *functional form* (linear interaction in GDP growth vs. a threshold/regime) the theory implies.
+
+(b) **The mapping from the securities ratio to the "bank lending channel" is dated.** Kashyap–Stein's logic relies on reservable deposits and imperfect substitutability of wholesale funding; by 1986–2008 reserve requirements were largely non-binding for many banks and the securities ratio is better read as a liquidity buffer. More importantly, the securities ratio is jointly determined with the loan portfolio; a bank whose loan demand is weak accumulates securities. This raises a serious interpretation problem discussed below.
+
+(c) **The paper conflates "the channel is stronger" with "monetary policy is more effective."** The cross-sectional interaction coefficient γ identifies *heterogeneity* in loan-supply responses across banks; it does not identify the *aggregate* loan-supply elasticity, let alone the effect on output. The concluding claim that "monetary policy is more effective through the bank credit channel when it is trying to spur growth" (Section 6) is an aggregate general-equilibrium statement that the micro cross-sectional design cannot support. This point is well understood in the literature (the aggregation problem in Kashyap–Stein-type designs), and the paper needs to be far more careful. At minimum, the language throughout — including the abstract ("Monetary policy is more effective through this channel in spurring economic activity during periods of low growth") — should be rewritten to describe cross-sectional heterogeneity.
+
+(d) **A symmetric-slope specification cannot deliver the asymmetry claimed.** Equation (1) is linear in ΔFFR: the estimated response to a +100bp and a −100bp change is mechanically the mirror image. Hence the headline "easing works better than tightening" conclusion cannot come from Tables 2–8; it comes only from the interpretive step "low growth ⇒ easing" (p. 12). That is a statement about the *historical correlation* between the policy stance and the state, not about the *effectiveness* of easing versus tightening. The split-sample exercises in Tables 3A–5A are the only evidence that bears on asymmetry, and they are relegated to robustness, reported for pre-selected specifications, and — critically — conditioning the sample on the sign of the cumulative policy change is itself endogenous selection. This is a central logical weakness in the paper's framing.
+
+### 2.3 Data and measurement
+
+The data source (merger-adjusted Call Reports, 1986–2008) is appropriate and Table 1 provides reasonable definitions and summary statistics. Several concerns:
+
+- **Winsorization/trimming is undisclosed but evidently severe.** All loan-growth variables in Table 1 have min ≈ −50 and max ≈ +50 exactly, and the securities ratio maxes at 65.47 while the leverage ratio ranges 6.37–18.21. These are clearly trimmed or winsorized bounds, but the text never says so. Trimming at ±50% quarterly loan growth is defensible; trimming the capital ratio at roughly the 1st/99th percentiles may be consequential, because the identification comes precisely from tails of the capital distribution. Please document the exact sample-selection and trimming rules and show sensitivity.
+
+- **Sample sizes are internally inconsistent.** Table 1 reports N = 523,517 for total lending; Table 2 columns 1–4 report 821,146 observations for total lending among "small" banks, columns 5–8 report 523,517, and columns 9–12 (weighted, all banks) report 544,999 — *fewer* than the 821,146 in columns 1–4. It cannot be that the all-bank sample is smaller than the small-bank subsample. Likewise Table 3 reports 823,290 observations for CRE among small banks. The differences presumably reflect differing availability of the securities vs. capital ratio and lag requirements, but as written the tables are not reconcilable and this undermines confidence in the estimates. This must be fixed and explained.
+
+- **The "leverage ratio" label is used for equity/assets.** The text calls it the "equity capital ratio" or "capital ratio" (pp. 6, 12) while tables say "Leverage Ratio." Equity/assets is a capital ratio, not a leverage ratio. Please harmonize.
+
+- **Loan categories.** Table 1 lists "Other categories" but the tables report consumer and CRE; it is unclear whether "other" = consumer. Also, the sum of the four categories does not exhaust total loans, so the "total" results are not a weighted average of the category results — worth noting.
+
+- **The R² for CRE regressions (0.31–0.78 in Table 3; 0.48–0.77 in Table 5; 0.86–0.87 in Table 10) is wildly out of line with the other categories (0.05–0.10).** With bank fixed effects and four lags of the dependent variable this is odd and suggests something mechanical (possibly a small, selected CRE sample or a reporting-definition break). Negative R² values in Table 9 (−0.01, −0.05, −0.20, −0.64, −3.85, −0.38) for the IV specifications also require explanation; an R² of −3.85 is a red flag that the IV is very weak or the specification is misspecified.
+
+- **Standard errors in Table 4A are identical ([0.00744]***) for every coefficient in every column.** This is impossible and indicates a formatting/copy error. The table as presented is uninformative.
+
+### 2.4 Empirical strategy, identification, and inference
+
+**(i) Identification of the state dependence.** The core identifying assumption is that, conditional on bank fixed effects, macro controls (or time fixed effects), and lagged dependent variables, the *cross-bank differential* loan-supply response to policy is not correlated with unobserved cross-bank differential *demand* responses that themselves vary with the state of the cycle. This is much stronger than the standard Kashyap–Stein assumption. In particular:
+
+- Banks with low securities ratios are disproportionately loan-heavy, typically smaller, more locally concentrated, and plausibly exposed to more cyclically sensitive borrowers. When growth is low, their *borrowers'* demand contracts more. A negative triple interaction is exactly what one would expect from cyclical heterogeneity in *demand* across banks, with no loan-supply story at all. Time fixed effects do not solve this, because they absorb only the common component of demand.
+- Similarly, low-capital banks are likely to have riskier, more cyclically sensitive loan books.
+
+This is, in my view, the paper's most important identification problem, and it is not addressed. Options: (a) exploit within-bank, across-market variation with market×time fixed effects (e.g., county- or state-level exposure weights from the Summary of Deposits) to absorb local demand; (b) use loan-level data (Y-14, DealScan, HMDA) with borrower×time fixed effects; (c) at minimum, present evidence that pre-determined borrower-composition proxies do not drive the triple interaction, and show results controlling for bank-level cyclical sensitivity (e.g., interacting GDP growth with a rich set of pre-period bank characteristics, so that the capital/securities interaction is not proxying for correlated characteristics).
+
+**(ii) Endogeneity of GDP growth and the IV.** The IV in Table 9 uses "one-quarter lagged forecast values" of GDP growth, with the justification that "yesterday's prediction of today's GDP growth rate … is not correlated with today's macro indicators" (p. 19). This is not a valid argument. Lagged forecasts are constructed from lagged information that is highly correlated with contemporaneous conditions; the exclusion restriction requires the forecast to be uncorrelated with the error in the loan-growth equation, which is precisely the concern. The source of the forecast (Greenbook? SPF? Blue Chip?) is not stated, nor is a first stage, an F-statistic, or a test of instrument relevance reported. Given the negative R² values noted above, I suspect the instruments are weak. If the concern is simultaneity between policy and output, the natural approach is to use identified monetary shocks (Romer–Romer, as in Table 1A, or high-frequency shocks) *and* a pre-determined state variable (lagged GDP growth or the lagged output gap), rather than an ad hoc IV.
+
+**(iii) Interpretation of the reported interaction magnitudes.** The magnitudes in the market-share-weighted regressions are implausible and are not treated with appropriate skepticism. In Table 2 columns 9–12, the coefficient on ΔFFR × CAR is ~0.73–0.78 and the triple interaction is ~−0.79 to −0.88. Taken literally (p. 13), a 1 pp higher capital ratio implies a 0.75 pp smaller lending decline per 100bp — i.e., moving from the 10th (7.4%) to the 90th (13.3%) percentile of CAR would change the lending response by roughly 4.4 pp per 100bp. In Table 8, the consumer-lending coefficients are 2.14–2.33 with triple interactions of −1.73 to −1.98; the direct ΔFFR coefficients are −15.8 to −19.4 with GDP-growth interactions of +13.1 to +15.9. These are enormous, and the fact that the level and interaction terms nearly cancel suggests severe multicollinearity among ΔFFR, ΔFFR×GDP, ΔFFR×CAR, and ΔFFR×CAR×GDP (all with four lags). Reported precision may therefore be misleading. Please report (a) variance inflation/condition numbers or at least the joint significance of the cumulative sums; (b) how the *cumulative* four-lag sums and their standard errors are computed (a delta-method/linear-combination test is presumably used, but this is never stated); and (c) results with GDP growth demeaned so that the level coefficient is interpretable at the mean state.
+
+**(iv) The "no channel post-2007" result (Table 10) is not well identified.** The sample is 2008–2016, the policy indicator is Krippner's shadow rate, and the conclusion is that the BCC vanished. But: (a) the shadow rate is a model-based construct with substantial measurement error and its variation over this period is dominated by QE announcements; (b) the sample contains the crisis itself, when loan growth was driven by forces orthogonal to the policy rate; (c) reserve abundance changes the meaning of both the securities ratio and the funding constraint; (d) the time series is short (roughly 32 quarters, with four lags) so the triple interaction is being identified off very little independent variation. The finding is interesting but the paper should present it as suggestive, not as evidence of a "regime shift."
+
+**(v) Inference.** Standard errors are clustered at the bank level only. With a common time-series regressor (ΔFFR, GDP growth) and ~90 quarters, cross-sectional correlation in residuals is a first-order problem and bank clustering will substantially overstate precision. Two-way clustering (bank and quarter), Driscoll–Kraay, or clustering at the state/quarter level is essential. Given the very large t-statistics reported, this is not a cosmetic point: many of the "significant at 1 percent" results could weaken materially.
+
+**(vi) Dynamic panel bias.** Equation (1) includes four lags of ln(Y) and bank fixed effects with T ≈ 90, so Nickell bias is small, but the specification is unusual: the dependent variable is Δln(Y) while the regressors include four lags of ln(Y) (not Δln(Y)). This is an error-correction form but is never discussed or motivated, and it is unclear whether the coefficients η are constrained. Please clarify.
+
+**(vii) Weighting.** The market-share-weighted regressions "weigh each bank's lending flows by that bank's market share" (p. 13). Weighting by contemporaneous (or lagged?) market share makes the estimand an aggregate-growth-relevant object but also (a) reduces the effective sample to a handful of banks, so the "significance" is driven by very few clusters — with, say, a dozen banks accounting for most of the weight, bank-clustered SEs are unreliable; and (b) risks endogenous weighting if shares respond to the shocks. Please report effective sample size / sum of squared weights, and show robustness to weights fixed at the start of sample.
+
+### 2.5 Do the results support the conclusions?
+
+Partly. The cross-sectional pattern — larger differential responses when growth is low — is reasonably robust across specifications for total, RRE, and consumer lending of small banks, and this is the paper's credible core result. But several stated conclusions go beyond the evidence:
+
+- The aggregate-effectiveness claim (abstract, Section 6) is not identified (see 2.2c).
+- The easing-vs-tightening asymmetry claim is not identified by the main specification (see 2.2d).
+- "The BCC operated through a broader range of loan categories and banks than previously documented" (abstract) is fine for the categories, but the "banks" part rests on the weighted balance-sheet-channel results, which are the least stable in the paper: they are strongly significant in Tables 2, 7, 8 but *insignificant* in the IV version (Table 9, columns 11–15, where only RRE survives — and note this contradicts Table 8, where RRE shows *no* weighted balance-sheet channel while consumer does). The authors should confront this inconsistency directly rather than describing the IV results as "consistent" (p. 19).
+- The inference that "for some of the major lending categories, the bank credit channel is operative almost exclusively in a low-growth environment" (p. 2) is driven by the near-cancellation of level and interaction terms and thus by the linear functional form; a threshold or regime specification would be a much more convincing test. Indeed the authors themselves note (p. 14) that in weighted regressions the channel appears only below the 25th percentile of growth — evidence that the linear interaction is being extrapolated.
+
+### 2.6 Robustness, alternative explanations, external validity
+
+Positives: the paper does try a number of alternative measures (Romer–Romer residuals, CBO output gap, forecast IV, post-2007 sample, easing/tightening split), and the Romer–Romer results for the securities ratio (Table 1A, columns 1–5) broadly corroborate the baseline.
+
+Concerns:
+- The Romer–Romer results *fail* to support the balance-sheet channel ("we do not find consistent evidence," p. 20). Since the balance-sheet channel results carry much of the paper's novelty claim (especially the weighted, large-bank results), this failure deserves prominent discussion rather than a single sentence.
+- Sections 5.4 and 5.5 report results that are "available from the authors upon request" and are described only verbally ("These results confirm…", "there are notable differences across sectors"). For a working paper this is acceptable; for journal publication these must be shown, at least in an online appendix. As written, they cannot be evaluated.
+- Alternative explanations not addressed: (a) the securities ratio as a *loan-demand* proxy (see 2.4i); (b) mechanical mean reversion — banks with depressed loan growth accumulate securities, generating a spurious positive ΔFFR×SEC interaction if policy and growth co-move; (c) credit-quality/charge-off dynamics that differ across capital groups and are sharply countercyclical (loan *balances* fall mechanically with charge-offs, which are countercyclical and concentrated in weak banks) — this alone could generate the headline triple interaction. Controlling for charge-offs, nonperforming loans, and loan-loss provisions (all available in Call Reports) is essential.
+- Securitization and off-balance-sheet activity, which grew enormously over 1986–2008 and differ systematically by bank type, are not controlled for despite the authors' own citation of Altunbas et al. (2009).
+- External validity: the post-2007 null result implicitly concedes limited external validity for the current policy environment, yet the introduction and conclusion both claim the estimates "may provide useful insights into the strength of the bank credit channel in the coming years" (p. 1, Section 6). These two statements are in tension.
+
+### 2.7 Clarity, organization, presentation
+
+The paper is readable but needs substantial editorial work before it would be publishable.
+
+- **Equation (1) is garbled in the manuscript** (subscripts, the η on lagged ln(Y), notation for the Bank/Demand Controls vectors). It must be typeset cleanly, the set of controls written out explicitly, and the definition of the "cumulative coefficient" (Σγ_k) and how its standard error is obtained stated.
+- The results section is a long verbal walk through 10 tables, with numerical illustrations that are hard to verify because the underlying coefficients are cumulative sums and the percentile values used (10th/90th of GDP growth, CAR, SEC) appear in the text but not systematically in the tables. **Figures would be far more effective**: e.g., plot the estimated marginal effect ∂(loan growth)/∂(ΔFFR) as a function of GDP growth, separately for high- and low-capital banks, with confidence bands, by loan category. This single figure would communicate the paper's message better than Tables 2–8 combined.
+- Table notes are inconsistent (Table 6's note is partially cut off; Table 2A's note says "the first specification … including time fixed effects" though the table shows Time FE = No; Table 1A's note refers to "IV regressions" though no IV is used). Several tables have misaligned column headers (Table 9 lists columns [1],[3],[2],[4],…).
+- Inconsistent terminology: "bank credit channel," "bank lending channel," "bank balance sheet channel" are sometimes used interchangeably (e.g., p. 1 line 3 of the Introduction summary vs. p. 2). Define once and use consistently. "CRE" appears in the definition of n in Equation (1) but is absent from Table 1's variable list.
+- Typos/citation problems: "Kasyhap" (p. 11); "Basset and Berrospide" should be "Bassett"; Bernanke, Gertler and Gilchrist is cited in text as 1999 but the reference list gives 1996 (*Review of Economics and Statistics*) — the 1999 *Handbook* chapter is a different piece; "Kashyap and Stein" cited on p. 7 without a year; Wieland and Yang is dated 2015 in text and 2017 in the reference list; Matsuyama (2007) is cited twice (pp. 5, 10) but is **absent from the reference list**; Aikman et al. is cited as 2017 Brookings WP but the conclusion of that literature is characterized only briefly. Civelli et al. is "forthcoming" in references but cited as 2018.
+- The abstract's claim about "a broader range of … banks" should specify that this rests on market-share-weighted regressions, which is a different estimand, not a different sample of banks in the usual sense.
+
+---
+
+## 3. Recommendation and priority requests
+
+The paper addresses a good question with a large, appropriate dataset and a recognizable identification strategy. However, in its current form the empirical design cannot support the paper's headline conclusions, and there are enough internal inconsistencies in the tables to preclude publication. I would recommend **major revision** (for a good field journal in banking/macro; for a top-five journal the design would need to be substantially upgraded, ideally to loan-level or bank–market-level data with demand-absorbing fixed effects).
+
+In order of priority:
+
+1. **Fix the tables.** Reconcile the sample sizes (Table 2 columns 1–4 vs. 9–12; Table 3 CRE), explain the negative and anomalous R² values (Tables 9, 3, 10), and correct Table 4A's standard errors.
+2. **Address the cyclical-loan-demand confound.** Add controls for charge-offs/NPLs/provisions; add interactions of GDP growth with pre-determined bank characteristics; ideally exploit within-bank across-market variation with market×time fixed effects.
+3. **Fix inference.** Two-way (bank × quarter) clustering or Driscoll–Kraay; report effective number of clusters in weighted regressions.
+4. **Rewrite the interpretive claims.** Drop or heavily qualify the aggregate "monetary policy is more effective at spurring growth" claim and the easing-vs-tightening asymmetry claim unless they are separately identified (e.g., with a genuinely asymmetric specification and exogenous shocks).
+5. **Replace or properly defend the IV.** Report the first stage, instrument source, and relevance statistics; consider identified monetary shocks combined with lagged (pre-determined) state variables instead.
+6. **Test the functional form of state dependence.** Estimate a threshold/regime version (e.g., recession vs. expansion, or above/below median growth) rather than relying on a linear interaction that is being extrapolated to the tails.
+7. **Provide a minimal theoretical framework** that delivers the sign predictions on θ and λ and clarifies whether the prediction is about levels of the premium or its policy-rate sensitivity.
+8. **Show, rather than describe, the results in Sections 5.4–5.5**, and confront the Romer–Romer failure for the balance-sheet channel and the Table 8 vs. Table 9 inconsistency for weighted RRE/consumer lending.
+9. **Add summary figures** of marginal effects as a function of GDP growth; consider consolidating Tables 2–8 into a single summary table of cumulative interaction coefficients by loan category and sample.
+10. **Complete and correct the references** (Matsuyama; Bernanke–Gertler–Gilchrist year; Bassett; Wieland–Yang).
+
+I hope these comments are useful. The underlying question is worth pursuing, and the data infrastructure the authors have assembled is valuable; with sharper identification and more disciplined interpretation this could become a useful contribution.
