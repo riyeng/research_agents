@@ -281,27 +281,43 @@ def single_reviewer_voice(text):
     text = re.sub(r"\bI (are|were|argues)\b", lambda match: f"I {verb_agreement[match[1]]}", text)
     return re.sub(r"\bour\b", lambda match: "My" if match[0][0].isupper() else "my", text, flags=re.I)
 
+def expanded_generalist(text, peer_length):
+    """Keep the earlier selection plus the complete source heading outline and minor comments."""
+    excerpt, names = generalist_excerpt(text, peer_length)
+    # Preserve heading text in source order, including nested issue headings.
+    outline = []
+    minor_level = None
+    for line in text.splitlines():
+        heading = re.match(r"^(#{2,6}) (.+)$", line)
+        if heading:
+            level, title = len(heading[1]), heading[2]
+            if minor_level is not None and level <= minor_level:
+                minor_level = None
+            if re.search(r"\bminor\s+(?:comments?|points?|issues?|concerns?|remarks?|suggestions?)\b", title, re.I):
+                minor_level = level
+            outline.append(line)
+        elif minor_level is not None:
+            outline.append(line)
+    return excerpt + "\n\n---\n\n## Source section headings and minor comments\n\n" + "\n".join(outline), names
+
+
 def main():
     app = Path(__file__).resolve().parent
-    output=app/'comparison_first_pass_opus55'
-    for review in sorted((app.parent/'generalist_promptB_opus55/papers').glob('*/review.md')):
-     paper=review.parent.name; mad=app.parent/'benchmark-11-09/runs/opus55_select_editor/papers'/paper/'report.md'
-     raw=review.read_text(); right=''; mad_note='No matching MAD report is available.'
-     if mad.exists():
-      parts=dict(sections(mad.read_text()))
-      try: right=single_reviewer_voice(final_mad_excerpt(parts)); mad_note='MAD Author letter, formatted by the existing extract-only builder.'
-      except ValueError: right=parts.get('Author letter',mad.read_text()); mad_note='MAD Author letter (untrimmed).'
-     left,names=generalist_excerpt(raw,words(right) or 850)
-     # Trim complete units using the existing extract-only rules; do not rewrite claims.
-     if right:
-      try: left,right=balance_primary(left,right)
-      except ValueError: pass
-     flags=['Fresh automatic excerpts; review before using as survey stimuli.']
-     if right and abs(words(left)-words(right))>100: flags.append('Length difference exceeds 100 words; needs editorial balancing.')
-     if not right: flags.append('Missing MAD counterpart; this is not a matched comparison.')
-     metadata={'generalist_model':'us.anthropic.claude-opus-5-5-api3','generalist_source':str(review.relative_to(app.parent)),'generalist_sha256':hashlib.sha256(review.read_bytes()).hexdigest(),'mad_sha256':hashlib.sha256(mad.read_bytes()).hexdigest() if mad.exists() else None,'builder':'build_opus55_proposals.py; extract-only reset v1'}
-     payload={'left':left,'right':right,'source_metadata':metadata,'source_note':'Generalist: Opus 5.5, prompt B, high reasoning. Selected sections: '+ '; '.join(names)+'. '+mad_note, 'editorial_flags':'\n\n'.join(flags)}
-     dest=output/paper/'generalist_mad.json'; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n')
+    output = app / "comparison_first_pass_opus55"
+    baseline = app / "proposal_archives/opus55_extract_v1"
+    for review in sorted((app.parent / "generalist_promptB_opus55/papers").glob("*/review.md")):
+        paper = review.parent.name
+        relative = Path(paper) / "generalist_mad.json"
+        previous = json.loads((baseline / relative).read_text(encoding="utf-8"))
+        left, names = expanded_generalist(review.read_text(encoding="utf-8"), words(previous["right"]) or 850)
+        payload = {**previous, "left": left}
+        payload["source_metadata"] = {**previous["source_metadata"], "builder": "build_opus55_proposals.py; expanded extraction v2"}
+        payload["source_note"] = "Generalist: Opus 5.5, prompt B, high reasoning. Selected passages: " + "; ".join(names) + ". All source headings and minor comments appended. MAD excerpt retained from v1."
+        payload["editorial_flags"] = "Expanded starting text for manual trimming. Length balancing is deferred until manual review."
+        dest = output / relative
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
 
 if __name__ == "__main__":
     main()

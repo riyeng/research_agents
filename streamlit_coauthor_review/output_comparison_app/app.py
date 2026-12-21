@@ -538,7 +538,8 @@ def render_proposal(
             st.download_button("Download archived Opus 5 proposal", archived.read_bytes(), file_name=f"{paper_id}_previous_generalist_mad.json", mime="application/json", key=f"archive_{paper_id}")
     try:
         saved = load_draft(path)
-        first_pass = load_draft(first_pass_directory / paper_id / f"{comparison}.json")
+        first_pass_path = first_pass_directory / paper_id / f"{comparison}.json"
+        first_pass = json.loads(read_text(first_pass_path) or "{}") if current_generalist else load_draft(first_pass_path)
     except (OSError, json.JSONDecodeError) as error:
         st.error(f"Could not load the proposed excerpts: {error}")
         return
@@ -550,7 +551,7 @@ def render_proposal(
     if saved:
         st.caption("Saved proposal")
     elif first_pass and not any(seed):
-        st.caption("Fresh Opus 5.5 comparison · December 2026 reset" if current_generalist else "First-pass excerpts for coauthor review")
+        st.caption("Expanded Opus 5.5 starting excerpts · manual trimming" if current_generalist else "First-pass excerpts for coauthor review")
     if first_pass and not any(seed):
         with st.expander("Sources and editing checks"):
             st.markdown(first_pass.get("source_note", ""))
