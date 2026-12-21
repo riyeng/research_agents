@@ -49,7 +49,7 @@ class AppStorageTests(unittest.TestCase):
         at = self.app()
         self.assertEqual(len(at.selectbox[0].options), 50)
         self.unlock(at)
-        next(x for x in at.text_area if x.label == "Generalist").input("Persistent Opus 5.5 consolidation")
+        next(x for x in at.text_area if x.label == "Generalist — Opus 5.5").input("Persistent Opus 5.5 consolidation")
         next(x for x in at.button if x.label == "Save proposed excerpts").click().run()
         self.assertFalse(at.exception)
         self.assertTrue(any("stored in GitHub" in x.value for x in at.success))
@@ -63,13 +63,13 @@ class AppStorageTests(unittest.TestCase):
     def test_stale_browser_keeps_text_and_cannot_overwrite_backend_edit(self):
         at = self.app()
         self.unlock(at)
-        next(x for x in at.text_area if x.label == "Generalist").input("My unsaved browser text")
+        next(x for x in at.text_area if x.label == "Generalist — Opus 5.5").input("My unsaved browser text")
         backend = FakeGithub(self.state)
         backend.write(KEY, {"left": "Newer backend text", "right": "MAD"}, backend.read(KEY), "Backend change")
         next(x for x in at.button if x.label == "Save proposed excerpts").click().run()
         self.assertFalse(at.exception)
         self.assertTrue(any("Concurrent update" in x.value for x in at.error))
-        self.assertEqual(next(x for x in at.text_area if x.label == "Generalist").value, "My unsaved browser text")
+        self.assertEqual(next(x for x in at.text_area if x.label == "Generalist — Opus 5.5").value, "My unsaved browser text")
         self.assertEqual(backend.read(KEY).content["left"], "Newer backend text")
 
     def test_saving_is_disabled_without_editor_password(self):

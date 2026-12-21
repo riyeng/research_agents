@@ -535,13 +535,7 @@ def render_proposal(
         st.caption("Generalist: Opus 5.5 · prompt B · high reasoning. Fresh automatic excerpts; review before use.")
         archived = APP_DIR / "proposal_archives/pre_opus55" / paper_id / "generalist_mad.json"
         if archived.exists():
-            with st.expander("Previous manual proposal — archived for prompt development"):
-                previous = json.loads(archived.read_text(encoding="utf-8"))
-                for column, label, text in zip(st.columns(2), labels, (previous["left"], previous["right"])):
-                    with column:
-                        st.markdown(f"**{label} — previous version**")
-                        st.markdown(text)
-                st.download_button("Download previous proposal", archived.read_bytes(), file_name=f"{paper_id}_previous_generalist_mad.json", mime="application/json", key=f"archive_{paper_id}")
+            st.download_button("Download archived Opus 5 proposal", archived.read_bytes(), file_name=f"{paper_id}_previous_generalist_mad.json", mime="application/json", key=f"archive_{paper_id}")
     try:
         saved = load_draft(path)
         first_pass = load_draft(first_pass_directory / paper_id / f"{comparison}.json")
@@ -556,7 +550,7 @@ def render_proposal(
     if saved:
         st.caption("Saved proposal")
     elif first_pass and not any(seed):
-        st.caption("First-pass excerpts for coauthor review")
+        st.caption("Fresh Opus 5.5 comparison · December 2026 reset" if current_generalist else "First-pass excerpts for coauthor review")
     if first_pass and not any(seed):
         with st.expander("Sources and editing checks"):
             st.markdown(first_pass.get("source_note", ""))
@@ -656,7 +650,7 @@ with pre_post_tab:
 with proposed_primary_tab:
     render_proposal(
         "generalist_mad",
-        ("Generalist", "Final MAD"),
+        ("Generalist — Opus 5.5", "Final MAD — Opus 5.5"),
         seeds.get((paper_id, "generalist_mad"), ("", "")),
     )
 with proposed_pre_post_tab:
