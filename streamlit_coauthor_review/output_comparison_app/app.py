@@ -9,11 +9,12 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
-from tempfile import NamedTemporaryFile
+import hmac
 
 import streamlit as st
 
-from revision_history import record_revision, revision_token
+from revision_history import revision_token
+from durable_storage import GithubStore, LocalStore, Document, StorageError, make_revision
 
 
 APP_DIR = Path(__file__).resolve().parent
@@ -147,39 +148,58 @@ def load_reviews() -> dict[str, dict[str, str | None]]:
     return reviews
 
 
+def document_key(path: Path) -> str:
+    return str(path.resolve().relative_to(APP_DIR))
+
+
+def load_document(key: str) -> dict:
+    document = store.read(key)
+    loaded_documents[key] = document
+    return document.content
+
+
 def load_notes() -> dict[str, dict[str, str]]:
-    try:
-        payload = json.loads(NOTES_PATH.read_text(encoding="utf-8"))
-        return payload if isinstance(payload, dict) else {}
-    except (FileNotFoundError, json.JSONDecodeError):
-        return {}
+    key = f"comparison_notes/{paper_id}.json"
+    saved = load_document(key)
+    if not saved:
+        legacy = json.loads(read_text(NOTES_PATH) or "{}")
+        saved = legacy.get(paper_id, {})
+    return {paper_id: saved}
 
 
 def save_notes(notes: dict[str, dict[str, str]]) -> None:
-    NOTES_PATH.write_text(json.dumps(notes, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if not can_edit:
+        raise StorageError("Unlock editing before saving.")
+    key = f"comparison_notes/{paper_id}.json"
+    loaded_documents[key] = store.write(key, notes[paper_id], loaded_documents[key], "Save survey notes")
 
 
 def load_draft(path: Path) -> dict[str, str]:
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        return {}
+    return load_document(document_key(path))
 
 
-def save_draft(path: Path, left: str, right: str) -> None:
-    if path.exists():
-        record_revision(path, "before app save")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    payload = json.dumps({"left": left, "right": right}, indent=2, ensure_ascii=False)
-    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as temp:
-        temp_path = Path(temp.name)
-        try:
-            temp.write(payload + "\n")
-            temp.close()
-            temp_path.replace(path)
-        finally:
-            temp_path.unlink(missing_ok=True)
-    record_revision(path, "app save")
+def save_draft(path: Path, left: str, right: str, baseline: dict | None = None) -> None:
+    if not can_edit:
+        raise StorageError("Unlock editing before saving.")
+    key = document_key(path)
+    expected = loaded_documents[key]
+    if not expected.content and baseline:
+        expected = Document({}, expected.version, [make_revision(baseline, "Displayed starting proposal")])
+    payload = {**(baseline or {}), **expected.content, "left": left, "right": right}
+    loaded_documents[key] = store.write(key, payload, expected, "Save comparison excerpts")
+
+
+def editing_snapshot(key: str, baseline: dict, session_key: str) -> Document:
+    latest = loaded_documents[key]
+    if session_key not in st.session_state:
+        st.session_state[session_key] = latest
+    opened = st.session_state[session_key]
+    if latest.version != opened.version or revision_token(latest.content) != revision_token(opened.content):
+        st.warning("A newer saved version is available. Your editing text is retained. Reload it or copy your changes before merging.")
+    if st.button("Reload saved text", key=f"{session_key}_reload"):
+        st.session_state[session_key] = latest
+        st.rerun()
+    return opened
 
 
 def verdict(text: str | None) -> str:
@@ -192,7 +212,48 @@ def verdict(text: str | None) -> str:
 st.set_page_config(page_title="Review output comparison", page_icon="⚖️", layout="wide")
 st.title("Review output comparison")
 st.caption("Generalist: Opus 5.5 · prompt B · high reasoning | MAD: Opus 5.5 select editor • aligned by paper ID")
-st.caption("Saved consolidations retain their original source versions; switching raw reports does not regenerate edited excerpts.")
+st.caption("Proposed Generalist–MAD excerpts use Opus 5.5. Previous manual proposals are archived; MAD PRE/POST edits are preserved.")
+
+@st.cache_resource
+def connect_persistent_storage(token, repository, branch):
+    return GithubStore(token, repository, branch)
+
+
+try:
+    storage_config = dict(st.secrets.get("persistent_storage", {}))
+except FileNotFoundError:
+    storage_config = {}
+
+try:
+    if storage_config:
+        if not storage_config.get("editor_password"):
+            raise StorageError("Add an editor_password alongside the persistent storage credentials.")
+        store = connect_persistent_storage(storage_config.get("token", ""), storage_config.get("repository", "riyeng/research_agents"), storage_config.get("branch", "comparison-data"))
+    else:
+        store = LocalStore(APP_DIR)
+except StorageError as error:
+    st.error(str(error))
+    st.stop()
+
+loaded_documents = {}
+can_edit = not store.persistent
+with st.sidebar:
+    if store.persistent:
+        st.caption("Saves and revision history are stored in GitHub.")
+        password = st.text_input("Editing password", type="password")
+        can_edit = hmac.compare_digest(password.encode(), str(storage_config["editor_password"]).encode())
+        if password and not can_edit:
+            st.error("Incorrect editing password.")
+    else:
+        st.warning("Saves are local to this running app. Persistent storage is not configured yet.")
+    # Export the running server's local files before switching storage/redeploying.
+    local_export = {}
+    for folder in ("comparison_drafts", "comparison_drafts_opus55", "comparison_proposals", "comparison_proposals_opus55", "comparison_first_pass", "comparison_first_pass_opus55", "revision_history"):
+        for path in sorted((APP_DIR / folder).rglob("*.json")):
+            local_export[str(path.relative_to(APP_DIR))] = json.loads(path.read_text(encoding="utf-8"))
+    if NOTES_PATH.exists():
+        local_export[NOTES_PATH.name] = json.loads(NOTES_PATH.read_text(encoding="utf-8"))
+    st.download_button("Download local edits backup", json.dumps(local_export, ensure_ascii=False, indent=2), file_name="comparison_local_edits_backup.json", mime="application/json", help="Includes this server's local files. Persistent edits can be exported from the data branch using storage_admin.py.")
 
 if not GENERALIST_DIR.exists() or not MAD_DIR.exists():
     st.error("Expected run directories were not found. Run this app from within the co_econ repository.")
@@ -242,8 +303,13 @@ with st.sidebar:
 item = reviews[paper_id]
 st.subheader(str(item["title"]))
 st.caption(paper_id)
-notes = load_notes()
+try:
+    notes = load_notes()
+except (OSError, ValueError) as error:
+    st.error(f"Could not load survey notes: {error}")
+    st.stop()
 existing = notes.get(paper_id, {})
+notes_token = revision_token(existing)
 
 with st.sidebar:
     st.divider()
@@ -255,7 +321,7 @@ with st.sidebar:
             value=existing.get("generalist_mad_format_ideas", existing.get("format_ideas", "")),
             placeholder="What common fields or wording would make these outputs comparable?",
             height=180,
-            key=f"{paper_id}_generalist_mad_ideas",
+            key=f"{paper_id}_generalist_mad_ideas_{notes_token}",
         )
         generalist_mad_text = st.text_area(
             "Relevant excerpts and observations",
@@ -265,39 +331,47 @@ with st.sidebar:
             ),
             placeholder="Paste key passages or differences to preserve.",
             height=180,
-            key=f"{paper_id}_generalist_mad_text",
+            key=f"{paper_id}_generalist_mad_text_{notes_token}",
         )
-        if st.button("Save Generalist–MAD notes", key=f"{paper_id}_save_generalist_mad"):
+        if st.button("Save Generalist–MAD notes", key=f"{paper_id}_save_generalist_mad", disabled=not can_edit):
             notes[paper_id] = {
                 **existing,
                 "generalist_mad_format_ideas": generalist_mad_ideas,
                 "generalist_mad_relevant_text": generalist_mad_text,
             }
-            save_notes(notes)
-            st.success("Saved.")
+            try:
+                save_notes(notes)
+            except OSError as error:
+                st.error(str(error))
+            else:
+                st.success("Saved to GitHub." if store.persistent else "Saved locally.")
     with st.expander("MAD: pre- vs. post-debate"):
         pre_post_ideas = st.text_area(
             "Comparable-format ideas",
             value=existing.get("pre_post_format_ideas", ""),
             placeholder="What changed after cross-review, and how should the survey expose it?",
             height=180,
-            key=f"{paper_id}_pre_post_ideas",
+            key=f"{paper_id}_pre_post_ideas_{notes_token}",
         )
         pre_post_text = st.text_area(
             "Relevant excerpts and observations",
             value=existing.get("pre_post_relevant_text", ""),
             placeholder="Paste changed claims, dropped concerns, or useful refinements.",
             height=180,
-            key=f"{paper_id}_pre_post_text",
+            key=f"{paper_id}_pre_post_text_{notes_token}",
         )
-        if st.button("Save PRE–POST notes", key=f"{paper_id}_save_pre_post"):
+        if st.button("Save PRE–POST notes", key=f"{paper_id}_save_pre_post", disabled=not can_edit):
             notes[paper_id] = {
                 **existing,
                 "pre_post_format_ideas": pre_post_ideas,
                 "pre_post_relevant_text": pre_post_text,
             }
-            save_notes(notes)
-            st.success("Saved.")
+            try:
+                save_notes(notes)
+            except OSError as error:
+                st.error(str(error))
+            else:
+                st.success("Saved to GitHub." if store.persistent else "Saved locally.")
 
 
 def render_comparison(
@@ -354,14 +428,18 @@ def render_comparison(
     with columns[2]:
         st.markdown("### Working drafts")
         st.caption("Paste and rearrange passages. Save before switching papers or changing the view.")
-        draft_path = DRAFTS_DIR / paper_id / f"{widget_prefix}.json"
+        draft_directory = APP_DIR / "comparison_drafts_opus55" if widget_prefix == "generalist_mad" else DRAFTS_DIR
+        draft_path = draft_directory / paper_id / f"{widget_prefix}.json"
         try:
             draft = load_draft(draft_path)
         except (OSError, json.JSONDecodeError) as error:
             st.error(f"Could not load the saved drafts: {error}")
             return
 
-        draft_key = f"{paper_id}_{widget_prefix}_draft_{revision_token(draft)}"
+        draft_session_key = f"{paper_id}_{widget_prefix}_draft_snapshot"
+        opened_draft = editing_snapshot(document_key(draft_path), draft, draft_session_key)
+        draft = opened_draft.content
+        draft_key = f"{paper_id}_{widget_prefix}_draft_{revision_token(draft)}_{opened_draft.version}"
         with st.form(draft_key, border=False):
             left_editor, right_editor = st.columns(2, gap="medium")
             with left_editor:
@@ -380,14 +458,16 @@ def render_comparison(
                     height=490,
                     key=f"{draft_key}_right",
                 )
-            submitted = st.form_submit_button("Save drafts", type="primary")
+            submitted = st.form_submit_button("Save drafts", type="primary", disabled=not can_edit)
         if submitted:
             try:
+                loaded_documents[document_key(draft_path)] = opened_draft
                 save_draft(draft_path, left_draft, right_draft)
+                st.session_state[draft_session_key] = loaded_documents[document_key(draft_path)]
             except OSError as error:
                 st.error(f"Could not save the drafts: {error}")
             else:
-                st.success("Drafts saved for this paper.")
+                st.success("Drafts saved to GitHub." if store.persistent else "Drafts saved locally.")
 
 
 def perspective_fields(markdown: str) -> dict[str, dict[str, str]]:
@@ -440,10 +520,25 @@ def render_proposal(
     labels: tuple[str, str],
     seed: tuple[str, str],
 ) -> None:
-    path = PROPOSALS_DIR / paper_id / f"{comparison}.json"
+    current_generalist = comparison == "generalist_mad"
+    proposal_directory = APP_DIR / "comparison_proposals_opus55" if current_generalist else PROPOSALS_DIR
+    first_pass_directory = APP_DIR / "comparison_first_pass_opus55" if current_generalist else FIRST_PASS_DIR
+    path = proposal_directory / paper_id / f"{comparison}.json"
+    if current_generalist:
+        seed = ("", "")
+        st.caption("Generalist: Opus 5.5 · prompt B · high reasoning. Fresh automatic excerpts; review before use.")
+        archived = APP_DIR / "proposal_archives/pre_opus55" / paper_id / "generalist_mad.json"
+        if archived.exists():
+            with st.expander("Previous manual proposal — archived for prompt development"):
+                previous = json.loads(archived.read_text(encoding="utf-8"))
+                for column, label, text in zip(st.columns(2), labels, (previous["left"], previous["right"])):
+                    with column:
+                        st.markdown(f"**{label} — previous version**")
+                        st.markdown(text)
+                st.download_button("Download previous proposal", archived.read_bytes(), file_name=f"{paper_id}_previous_generalist_mad.json", mime="application/json", key=f"archive_{paper_id}")
     try:
         saved = load_draft(path)
-        first_pass = load_draft(FIRST_PASS_DIR / paper_id / f"{comparison}.json")
+        first_pass = load_draft(first_pass_directory / paper_id / f"{comparison}.json")
     except (OSError, json.JSONDecodeError) as error:
         st.error(f"Could not load the proposed excerpts: {error}")
         return
@@ -462,9 +557,16 @@ def render_proposal(
             if first_pass.get("editorial_flags"):
                 st.markdown(first_pass["editorial_flags"])
     key = f"{paper_id}_{comparison}_proposal_tab_{revision_token({'left': left, 'right': right})}"
-    editing = st.toggle("Edit proposed excerpts", key=f"{key}_edit")
+    editing = st.toggle("Edit proposed excerpts", key=f"{paper_id}_{comparison}_edit")
 
+    edit_session_key = f"{paper_id}_{comparison}_proposal_snapshot"
+    if not editing:
+        st.session_state.pop(edit_session_key, None)
     if editing:
+        opened = editing_snapshot(document_key(path), {"left": left, "right": right}, edit_session_key)
+        if opened.content:
+            left, right = opened.content.get("left", left), opened.content.get("right", right)
+        key = f"{paper_id}_{comparison}_proposal_tab_{revision_token(opened.content)}_{opened.version}"
         st.caption("Save before switching papers or returning to the preview.")
         if comparison == "pre_post":
             st.caption("Keep the Perspective headings and field labels to retain the table layout.")
@@ -478,15 +580,18 @@ def render_proposal(
                 edited_right = st.text_area(
                     labels[1], value=right, height=580, key=f"{key}_right"
                 )
-            if st.form_submit_button("Save proposed excerpts", type="primary"):
+            if st.form_submit_button("Save proposed excerpts", type="primary", disabled=not can_edit):
                 try:
-                    save_draft(path, edited_left, edited_right)
+                    loaded_documents[document_key(path)] = opened
+                    save_draft(path, edited_left, edited_right, baseline={**first_pass, "left": left, "right": right})
+                    st.session_state[edit_session_key] = loaded_documents[document_key(path)]
                 except OSError as error:
                     st.error(f"Could not save the proposed excerpts: {error}")
                 else:
                     st.success(
                         f"Saved · {labels[0]} {word_count(edited_left):,} words · "
                         f"{labels[1]} {word_count(edited_right):,} words"
+                        + (" · stored in GitHub" if store.persistent else " · local save")
                     )
         return
 

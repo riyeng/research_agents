@@ -58,7 +58,9 @@
     }
   },
   "consolidations": {
-    "status": "preserved without regeneration",
-    "original_generalist": "Opus 5 prompt B; do not treat these as Opus 5.5 targets without manual revalidation"
+    "status": "Generalist\u2013MAD reset from Opus 5.5 raw reports using extract-only builder v1; PRE/POST preserved",
+    "previous_manual_proposals": "proposal_archives/pre_opus55",
+    "current_generalist_proposals": "comparison_first_pass_opus55",
+    "manual_review_required": true
   }
 }

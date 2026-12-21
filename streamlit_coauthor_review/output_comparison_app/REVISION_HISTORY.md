@@ -17,3 +17,7 @@ Commit the changed files and history together. Backend changes must be recorded 
 Streamlit Community Cloud writes are ephemeral and are not automatically committed to GitHub. For durable shared edits across restarts or concurrent editors, use persistent external storage; these snapshots alone do not provide that. Preserve/download live edits before a redeploy.
 
 For prompt development, retain the manual baseline, generate candidates separately, and compare by paper and comparison type. Keep prompt version, model/settings, raw-source hashes, and generated outputs together. Use held-out papers to check that improvements generalize.
+
+## Persistent-storage migration and Opus 5.5 reset
+
+The Generalist–MAD Proposed tab now starts from fresh Opus 5.5 excerpts, with the prior displayed proposals in `proposal_archives/pre_opus55/`. PRE/POST is unchanged. After persistent storage is activated, follow [PERSISTENT_STORAGE.md](PERSISTENT_STORAGE.md) for backend edits; local before/after snapshots alone do not update the hosted data branch.

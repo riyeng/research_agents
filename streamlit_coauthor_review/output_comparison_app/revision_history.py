@@ -36,6 +36,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reason", required=True)
     args = parser.parse_args()
-    for directory in ("comparison_drafts", "comparison_proposals", "comparison_first_pass"):
-        for path in sorted((APP / directory).glob("*/*.json")):
+    for directory in ("comparison_drafts", "comparison_drafts_opus55", "comparison_proposals", "comparison_proposals_opus55", "comparison_first_pass", "comparison_first_pass_opus55", "comparison_notes"):
+        for path in sorted((APP / directory).rglob("*.json")):
             record_revision(path, args.reason)
