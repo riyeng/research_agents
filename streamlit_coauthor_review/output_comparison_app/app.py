@@ -15,6 +15,7 @@ import streamlit as st
 
 from revision_history import revision_token
 from durable_storage import GithubStore, LocalStore, Document, StorageError, make_revision
+from prepost_features import perspective_fields, comparison_cards
 
 
 APP_DIR = Path(__file__).resolve().parent
@@ -470,26 +471,6 @@ def render_comparison(
                 st.success("Drafts saved to GitHub." if store.persistent else "Drafts saved locally.")
 
 
-def perspective_fields(markdown: str) -> dict[str, dict[str, str]]:
-    cards = {}
-    for card in re.finditer(
-        r"^#### (Perspective \d+)\n(.*?)(?=^#### |\Z)", markdown, re.M | re.S
-    ):
-        title, content = card.groups()
-        parts = re.split(r"^\*\*([^*\n]+)\*\*\s*$", content, flags=re.M)
-        fields = dict(zip(parts[1::2], (part.strip() for part in parts[2::2])))
-        if parts[0].strip():
-            fields.setdefault("Verdict rationale", parts[0].strip())
-        novelty = fields.pop("Novelty by dimension", "")
-        for match in re.finditer(
-            r"^- \*\*(Methodological|Empirical|Theoretical|Policy)\*\*\s+(.+)$",
-            novelty, re.M
-        ):
-            fields[f"{match[1]} novelty"] = match[2]
-        cards[title] = fields
-    return cards
-
-
 def render_perspective_tables(left: str, right: str) -> bool:
     before, after = perspective_fields(left), perspective_fields(right)
     if not before or before.keys() != after.keys():
@@ -512,6 +493,31 @@ def render_perspective_tables(left: str, right: str) -> bool:
             if field in fields or field in later:
                 rows.append(f"| **{field}** | {cell(fields.get(field, ''))} | {cell(later.get(field, ''))} |")
         st.markdown("\n".join(rows))
+    return True
+
+
+def render_feature_survey(left: str, right: str) -> bool:
+    assignments = json.loads((APP_DIR / "prepost_persona_assignments.json").read_text(encoding="utf-8"))
+    selected = assignments["papers"].get(paper_id, {})
+    cards = comparison_cards(left, right, selected)
+    if not cards:
+        st.info("A matched PRE/POST feature comparison is not available for this paper.")
+        return False
+    st.markdown("For a subset of the features our model evaluated your paper on, we show what different personas stated before and after the debate. For each pair, consider which explanation you find most helpful.")
+    st.caption("One persona is sampled independently for each feature. The same persona is shown before and after the debate, and selections stay fixed across reloads.")
+    st.caption("Question preview: selections are not submitted or collected yet.")
+    for card in cards:
+        st.markdown(f"### {card['feature']}")
+        st.caption(card["persona"])
+        for column, label, text in zip(st.columns(2, gap="large"), ("Before debate (PRE)", "After debate (POST)"), (card["pre"], card["post"])):
+            with column:
+                st.markdown(f"**{label}**")
+                st.markdown(text)
+        version = revision_token(card)
+        st.radio("Which explanation do you find most helpful?", ("Before debate (PRE)", "After debate (POST)", "Both are equally helpful", "Neither is helpful"), index=None, key=f"{paper_id}_{card['feature']}_{version}_helpfulness")
+        st.divider()
+    if len(cards) < 3:
+        st.info("Some sampled features are missing from the edited excerpts. The full comparison is available below.")
     return True
 
 
@@ -602,8 +608,12 @@ def render_proposal(
             st.info("Turn on Edit proposed excerpts to start a comparison for this paper.")
         return
 
-    if comparison == "pre_post" and render_perspective_tables(left, right):
-        return
+    if comparison == "pre_post":
+        rendered = render_feature_survey(left, right)
+        with st.expander("Full PRE/POST comparison — all personas"):
+            full_rendered = render_perspective_tables(left, right)
+        if rendered or full_rendered:
+            return
 
     for column, label, excerpt in zip(st.columns(2, gap="large"), labels, (left, right)):
         with column:

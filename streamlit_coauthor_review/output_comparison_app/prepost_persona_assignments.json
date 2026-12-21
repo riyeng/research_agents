@@ -1,0 +1,256 @@
+{
+  "sampling_version": "prepost-feature-sample-v1",
+  "unit": "paper x feature; independent draws with replacement; same persona for PRE and POST",
+  "papers": {
+    "feds-2019-002": {
+      "Aggregated novelty": "Perspective 1",
+      "Insight": "Perspective 2",
+      "Verdict": "Perspective 1"
+    },
+    "feds-2019-006": {
+      "Aggregated novelty": "Perspective 3",
+      "Insight": "Perspective 3",
+      "Verdict": "Perspective 2"
+    },
+    "feds-2019-008": {
+      "Aggregated novelty": "Perspective 1",
+      "Insight": "Perspective 3",
+      "Verdict": "Perspective 1"
+    },
+    "feds-2019-009": {
+      "Aggregated novelty": "Perspective 3",
+      "Insight": "Perspective 1",
+      "Verdict": "Perspective 2"
+    },
+    "feds-2019-011": {
+      "Aggregated novelty": "Perspective 3",
+      "Insight": "Perspective 1",
+      "Verdict": "Perspective 2"
+    },
+    "feds-2019-016": {
+      "Aggregated novelty": "Perspective 1",
+      "Insight": "Perspective 2",
+      "Verdict": "Perspective 2"
+    },
+    "feds-2019-018": {
+      "Aggregated novelty": "Perspective 2",
+      "Insight": "Perspective 1",
+      "Verdict": "Perspective 3"
+    },
+    "feds-2019-021": {
+      "Aggregated novelty": "Perspective 1",
+      "Insight": "Perspective 3",
+      "Verdict": "Perspective 3"
+    },
+    "feds-2019-023": {
+      "Aggregated novelty": "Perspective 1",
+      "Insight": "Perspective 1",
+      "Verdict": "Perspective 2"
+    },
+    "feds-2019-025": {
+      "Aggregated novelty": "Perspective 1",
+      "Insight": "Perspective 3",
+      "Verdict": "Perspective 1"
+    },
+    "feds-2019-026": {
+      "Aggregated novelty": "Perspective 3",
+      "Insight": "Perspective 2",
+      "Verdict": "Perspective 3"
+    },
+    "feds-2019-027": {
+      "Aggregated novelty": "Perspective 3",
+      "Insight": "Perspective 1",
+      "Verdict": "Perspective 3"
+    },
+    "feds-2019-028": {
+      "Aggregated novelty": "Perspective 1",
+      "Insight": "Perspective 2",
+      "Verdict": "Perspective 2"
+    },
+    "feds-2019-029": {
+      "Aggregated novelty": "Perspective 2",
+      "Insight": "Perspective 2",
+      "Verdict": "Perspective 3"
+    },
+    "feds-2019-032": {
+      "Aggregated novelty": "Perspective 3",
+      "Insight": "Perspective 3",
+      "Verdict": "Perspective 3"
+    },
+    "feds-2019-039": {
+      "Aggregated novelty": "Perspective 3",
+      "Insight": "Perspective 1",
+      "Verdict": "Perspective 3"
+    },
+    "feds-2019-051": {
+      "Aggregated novelty": "Perspective 1",
+      "Insight": "Perspective 1",
+      "Verdict": "Perspective 1"
+    },
+    "feds-2019-075": {
+      "Aggregated novelty": "Perspective 1",
+      "Insight": "Perspective 3",
+      "Verdict": "Perspective 3"
+    },
+    "feds-2020-001": {
+      "Aggregated novelty": "Perspective 3",
+      "Insight": "Perspective 2",
+      "Verdict": "Perspective 3"
+    },
+    "feds-2020-002": {
+      "Aggregated novelty": "Perspective 2",
+      "Insight": "Perspective 3",
+      "Verdict": "Perspective 1"
+    },
+    "feds-2020-003": {
+      "Aggregated novelty": "Perspective 1",
+      "Insight": "Perspective 3",
+      "Verdict": "Perspective 2"
+    },
+    "feds-2020-004": {
+      "Aggregated novelty": "Perspective 1",
+      "Insight": "Perspective 1",
+      "Verdict": "Perspective 2"
+    },
+    "feds-2020-005": {
+      "Aggregated novelty": "Perspective 2",
+      "Insight": "Perspective 3",
+      "Verdict": "Perspective 2"
+    },
+    "feds-2020-006": {
+      "Aggregated novelty": "Perspective 2",
+      "Insight": "Perspective 3",
+      "Verdict": "Perspective 2"
+    },
+    "feds-2020-007": {
+      "Aggregated novelty": "Perspective 1",
+      "Insight": "Perspective 1",
+      "Verdict": "Perspective 1"
+    },
+    "feds-2020-008": {
+      "Aggregated novelty": "Perspective 2",
+      "Insight": "Perspective 3",
+      "Verdict": "Perspective 3"
+    },
+    "feds-2020-009": {
+      "Aggregated novelty": "Perspective 1",
+      "Insight": "Perspective 3",
+      "Verdict": "Perspective 1"
+    },
+    "feds-2020-010": {
+      "Aggregated novelty": "Perspective 3",
+      "Insight": "Perspective 2",
+      "Verdict": "Perspective 2"
+    },
+    "feds-2020-011": {
+      "Aggregated novelty": "Perspective 1",
+      "Insight": "Perspective 3",
+      "Verdict": "Perspective 1"
+    },
+    "feds-2020-012": {
+      "Aggregated novelty": "Perspective 1",
+      "Insight": "Perspective 2",
+      "Verdict": "Perspective 1"
+    },
+    "feds-2020-013": {
+      "Aggregated novelty": "Perspective 2",
+      "Insight": "Perspective 1",
+      "Verdict": "Perspective 2"
+    },
+    "feds-2020-016": {
+      "Aggregated novelty": "Perspective 2",
+      "Insight": "Perspective 3",
+      "Verdict": "Perspective 2"
+    },
+    "feds-2020-021": {
+      "Aggregated novelty": "Perspective 3",
+      "Insight": "Perspective 3",
+      "Verdict": "Perspective 3"
+    },
+    "feds-2020-028": {
+      "Aggregated novelty": "Perspective 1",
+      "Insight": "Perspective 3",
+      "Verdict": "Perspective 2"
+    },
+    "feds-2020-033": {
+      "Aggregated novelty": "Perspective 1",
+      "Insight": "Perspective 3",
+      "Verdict": "Perspective 3"
+    },
+    "feds-2020-046": {
+      "Aggregated novelty": "Perspective 3",
+      "Insight": "Perspective 2",
+      "Verdict": "Perspective 1"
+    },
+    "ifdp-2019-1243": {
+      "Aggregated novelty": "Perspective 1",
+      "Insight": "Perspective 2",
+      "Verdict": "Perspective 1"
+    },
+    "ifdp-2019-1244": {
+      "Aggregated novelty": "Perspective 3",
+      "Insight": "Perspective 1",
+      "Verdict": "Perspective 2"
+    },
+    "ifdp-2019-1246": {
+      "Aggregated novelty": "Perspective 1",
+      "Insight": "Perspective 2",
+      "Verdict": "Perspective 1"
+    },
+    "ifdp-2019-1247": {
+      "Aggregated novelty": "Perspective 2",
+      "Insight": "Perspective 1",
+      "Verdict": "Perspective 1"
+    },
+    "ifdp-2019-1257": {
+      "Aggregated novelty": "Perspective 3",
+      "Insight": "Perspective 1",
+      "Verdict": "Perspective 2"
+    },
+    "ifdp-2019-1260": {
+      "Aggregated novelty": "Perspective 1",
+      "Insight": "Perspective 1",
+      "Verdict": "Perspective 1"
+    },
+    "ifdp-2019-1264": {
+      "Aggregated novelty": "Perspective 3",
+      "Insight": "Perspective 2",
+      "Verdict": "Perspective 2"
+    },
+    "ifdp-2020-1270": {
+      "Aggregated novelty": "Perspective 2",
+      "Insight": "Perspective 1",
+      "Verdict": "Perspective 3"
+    },
+    "ifdp-2020-1271": {
+      "Aggregated novelty": "Perspective 1",
+      "Insight": "Perspective 1",
+      "Verdict": "Perspective 1"
+    },
+    "ifdp-2020-1272": {
+      "Aggregated novelty": "Perspective 3",
+      "Insight": "Perspective 1",
+      "Verdict": "Perspective 1"
+    },
+    "ifdp-2020-1273": {
+      "Aggregated novelty": "Perspective 2",
+      "Insight": "Perspective 2",
+      "Verdict": "Perspective 2"
+    },
+    "ifdp-2020-1274": {
+      "Aggregated novelty": "Perspective 2",
+      "Insight": "Perspective 2",
+      "Verdict": "Perspective 2"
+    },
+    "ifdp-2020-1275": {
+      "Aggregated novelty": "Perspective 1",
+      "Insight": "Perspective 1",
+      "Verdict": "Perspective 1"
+    },
+    "ifdp-2020-1294": {
+      "Aggregated novelty": "Perspective 2",
+      "Insight": "Perspective 2",
+      "Verdict": "Perspective 3"
+    }
+  }
+}

@@ -49,3 +49,7 @@ For a full backup, fetch/clone the `comparison-data` branch; its history contain
 Without persistent-storage secrets, the app uses local files and clearly labels saves as local. Local backend edits can still be recorded with `revision_history.py` before and after the change.
 
 `python3 build_opus55_proposals.py` reproducibly rebuilds automatic Opus 5.5 starting excerpts, without touching manual overrides, archives, or PRE/POST. These are candidates requiring editorial review, not a learned consolidation prompt. After activation, publishing a changed candidate also requires a deliberate data-branch update through the backend workflow above; redeploying alone will not overwrite the saved baseline.
+
+## Use the same storage from the local app
+
+Start Streamlit from `research_agents/` and put the same secrets block in `research_agents/.streamlit/secrets.toml` (this directory is Git-ignored). Once configured, local and hosted saves share the same data branch. Until then, local saves stay on this Mac and are not automatically uploaded when secrets are later enabled; publish any such edits with the versioned backend workflow before switching.
