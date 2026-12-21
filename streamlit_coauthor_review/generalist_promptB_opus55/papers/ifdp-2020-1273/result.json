@@ -1,0 +1,31 @@
+{
+ "doc_id": "ifdp-2020-1273",
+ "prompt": "B",
+ "prompt_name": "realistic_generalist",
+ "requested_model": "us.anthropic.claude-opus-5-5-api3",
+ "reasoning_effort": "high",
+ "nudge": false,
+ "temperature_sent": false,
+ "max_tokens": 64000,
+ "manuscript_sha256": "3df149e56b487233e21591c54065e2440d6747ca7b5f09f3e48d66cda3814606",
+ "manuscript_characters": 102928,
+ "system_prompt_sha256": "d0fe46fc3cf990efa9d08ec87f433e91c0ca9d01140e54ececaca3263381b7b5",
+ "attempts": [
+  {
+   "attempt": 1,
+   "status": "OK",
+   "seconds": 151.4
+  }
+ ],
+ "elapsed_seconds": 151.4,
+ "finished_at": "2026-12-14T19:01:51",
+ "reported_model": "us.anthropic.claude-opus-5-5-api3",
+ "finish_reason": "stop",
+ "input_tokens": 46981,
+ "output_tokens": 15149,
+ "reasoning_tokens": 5911,
+ "cost_usd": 0.5890848,
+ "review_characters": 24900,
+ "review_words": 3856,
+ "status": "COMPLETE"
+}

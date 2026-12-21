@@ -13,13 +13,12 @@ from tempfile import NamedTemporaryFile
 
 import streamlit as st
 
+from revision_history import record_revision, revision_token
+
 
 APP_DIR = Path(__file__).resolve().parent
 REPO_ROOT = APP_DIR.parent
-GENERALIST_DIR = (
-    REPO_ROOT
-    / "benchmark-9-23/generalist_benchmark/runs/us.anthropic.claude-opus-5/prompt_B"
-)
+GENERALIST_DIR = REPO_ROOT / "generalist_promptB_opus55/papers"
 MAD_DIR = REPO_ROOT / "benchmark-11-09/runs/opus55_select_editor/papers"
 NOTES_PATH = APP_DIR / "comparison_notes.json"
 DRAFTS_DIR = APP_DIR / "comparison_drafts"
@@ -168,6 +167,8 @@ def load_draft(path: Path) -> dict[str, str]:
 
 
 def save_draft(path: Path, left: str, right: str) -> None:
+    if path.exists():
+        record_revision(path, "before app save")
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps({"left": left, "right": right}, indent=2, ensure_ascii=False)
     with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as temp:
@@ -178,6 +179,7 @@ def save_draft(path: Path, left: str, right: str) -> None:
             temp_path.replace(path)
         finally:
             temp_path.unlink(missing_ok=True)
+    record_revision(path, "app save")
 
 
 def verdict(text: str | None) -> str:
@@ -189,7 +191,8 @@ def verdict(text: str | None) -> str:
 
 st.set_page_config(page_title="Review output comparison", page_icon="⚖️", layout="wide")
 st.title("Review output comparison")
-st.caption("Compare the Generalist and final MAD reports, then isolate MAD's PRE-to-POST changes • aligned by paper ID")
+st.caption("Generalist: Opus 5.5 · prompt B · high reasoning | MAD: Opus 5.5 select editor • aligned by paper ID")
+st.caption("Saved consolidations retain their original source versions; switching raw reports does not regenerate edited excerpts.")
 
 if not GENERALIST_DIR.exists() or not MAD_DIR.exists():
     st.error("Expected run directories were not found. Run this app from within the co_econ repository.")
@@ -212,7 +215,7 @@ with st.sidebar:
         f"{len(both)} Generalist–MAD pairs • {len(pre_post)} MAD PRE–POST pairs"
     )
     include_unmatched = st.checkbox("Include unmatched papers", value=False)
-    choices = list(reviews) if include_unmatched else both
+    choices = list(reviews) if include_unmatched else [p for p, review in reviews.items() if review["generalist"]]
     query = st.text_input("Find paper", placeholder="ID or title").strip()
     if query:
         needle = query.lower()
@@ -358,7 +361,7 @@ def render_comparison(
             st.error(f"Could not load the saved drafts: {error}")
             return
 
-        draft_key = f"{paper_id}_{widget_prefix}_draft"
+        draft_key = f"{paper_id}_{widget_prefix}_draft_{revision_token(draft)}"
         with st.form(draft_key, border=False):
             left_editor, right_editor = st.columns(2, gap="medium")
             with left_editor:
@@ -458,7 +461,7 @@ def render_proposal(
             st.markdown(first_pass.get("source_note", ""))
             if first_pass.get("editorial_flags"):
                 st.markdown(first_pass["editorial_flags"])
-    key = f"{paper_id}_{comparison}_proposal_tab"
+    key = f"{paper_id}_{comparison}_proposal_tab_{revision_token({'left': left, 'right': right})}"
     editing = st.toggle("Edit proposed excerpts", key=f"{key}_edit")
 
     if editing:
@@ -517,7 +520,7 @@ generalist_mad_tab, proposed_primary_tab, pre_post_tab, proposed_pre_post_tab = 
 with generalist_mad_tab:
     st.caption("Primary comparison: the Generalist review and the complete final MAD editor report.")
     render_comparison(
-        "Generalist — prompt B",
+        "Generalist — Opus 5.5 · prompt B · high reasoning",
         "MAD — final editor report",
         item["generalist"] or "_No generalist review artifact for this paper._",
         item["mad"] or "_No MAD editor report artifact for this paper._",

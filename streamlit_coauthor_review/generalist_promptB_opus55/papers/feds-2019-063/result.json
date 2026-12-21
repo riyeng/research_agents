@@ -1,0 +1,31 @@
+{
+ "doc_id": "feds-2019-063",
+ "prompt": "B",
+ "prompt_name": "realistic_generalist",
+ "requested_model": "us.anthropic.claude-opus-5-5-api3",
+ "reasoning_effort": "high",
+ "nudge": false,
+ "temperature_sent": false,
+ "max_tokens": 64000,
+ "manuscript_sha256": "b5bdf4f906b25cc90b9afc7379050f9f72715b12ddfd1cdbde8c37f4a32b4109",
+ "manuscript_characters": 59609,
+ "system_prompt_sha256": "d0fe46fc3cf990efa9d08ec87f433e91c0ca9d01140e54ececaca3263381b7b5",
+ "attempts": [
+  {
+   "attempt": 1,
+   "status": "OK",
+   "seconds": 159.5
+  }
+ ],
+ "elapsed_seconds": 159.5,
+ "finished_at": "2026-12-14T18:57:05",
+ "reported_model": "us.anthropic.claude-opus-5-5-api3",
+ "finish_reason": "stop",
+ "input_tokens": 24868,
+ "output_tokens": 16595,
+ "reasoning_tokens": 7751,
+ "cost_usd": 0.5176464,
+ "review_characters": 25976,
+ "review_words": 3867,
+ "status": "COMPLETE"
+}
