@@ -1,0 +1,383 @@
+{
+  "inputs_sha256": "e139bb29e4142c363bc91ae5113424f1fb3e72ec9031a75744bcd35442debf1e",
+  "references": {
+    "feds-2019-002": {
+      "wording_reuse_percent": [
+        43.5,
+        93.0
+      ]
+    },
+    "feds-2019-006": {
+      "wording_reuse_percent": [
+        40.8,
+        80.1
+      ]
+    },
+    "feds-2019-008": {
+      "wording_reuse_percent": [
+        35.6,
+        84.9
+      ]
+    },
+    "ifdp-2019-1264": {
+      "wording_reuse_percent": [
+        27.1,
+        90.9
+      ]
+    },
+    "feds-2019-016": {
+      "wording_reuse_percent": [
+        31.9,
+        93.9
+      ]
+    }
+  },
+  "pilot": {
+    "feds-2019-028": [
+      {
+        "generalist": {
+          "app": 642,
+          "whitespace": 631
+        },
+        "mad": {
+          "app": 545,
+          "whitespace": 541
+        },
+        "gap": 97,
+        "decision": "ACCEPT",
+        "additional_fidelity_check": "REVISE",
+        "outcome": "REVISE",
+        "wording_reuse_percent": [
+          3.1,
+          57.8
+        ],
+        "sha256": {
+          "cuts.md": "3ba2c966a963a886ca9e4118673660afb0270ecc972938feeb7277500da47de8",
+          "fidelity.md": "ffd12899abf3d7531811d3f9f5f0a0cecd036dc475897636c9f6cd218bcf471f",
+          "generalist.diff": "405b2e9b648e3222181c3099ac7f82ab2684a6a603c8b497cf4efe8f94470802",
+          "generalist.md": "05c3a7e6ff6cc34f117289ed3790485d18ad56ea1ff4c575d75614e710c0e353",
+          "mad.diff": "bdf015967d5456020743461041bf93f8dd0ff1e60cf205780fd331dd02bdf304",
+          "mad.md": "2dfcc1404f0371fc49afe7ec7190cd7a9012bfff8df5bcebe4ab13a412efbf24",
+          "observations.md": "1cd15033fcd929348e9974a627f583eaf746e43d8cca563531da89c0fbf15e3d",
+          "review.md": "c179a57601bb86505db7ab7d5cc406f53a549c93c94d52154d1af627fb61207f"
+        }
+      },
+      {
+        "generalist": {
+          "app": 607,
+          "whitespace": 601
+        },
+        "mad": {
+          "app": 509,
+          "whitespace": 507
+        },
+        "gap": 98,
+        "decision": "REVISE",
+        "outcome": "REVISE",
+        "wording_reuse_percent": [
+          19.4,
+          64.3
+        ],
+        "sha256": {
+          "cuts.md": "d683d4c341148df967f036ae8aa76fd72e1af999d1bf1020d0b35c1bfd696cec",
+          "generalist.diff": "f52a94815d3a9c3b95c43358a698161ca16c4d2df50ec941a77e1647fa424406",
+          "generalist.md": "538fd5cfc24be446f90dcd79eb76fdb21fc58d57bbca479c8d4f83c25df20789",
+          "generalist.revision.diff": "40942447a41f0bb078e2c26ca512805c4ae7c6a06541517ba08a6fcc4c32428c",
+          "mad.diff": "ccd2bbf1e59051d5270e2c61dfa2554f3f45c3c227d93011e7f83709b4838a93",
+          "mad.md": "31b13d641504c080da412318f9515e25dc2161a0da436024e4d9dfc2fa5d3a94",
+          "mad.revision.diff": "d26fbf4b65523f3f311bab0fee488176c3390d849a31fa52601405e874000746",
+          "observations.md": "2d9a91c79187db89f2446ae154b8911f715d52a3aa2c43eb6126520a53b166ba",
+          "review.md": "6c5589e4c6f7dad06cc2ef8f419b3793b706bc36aa1621febebc9dba20ab91e1"
+        }
+      },
+      {
+        "generalist": {
+          "app": 635,
+          "whitespace": 628
+        },
+        "mad": {
+          "app": 509,
+          "whitespace": 507
+        },
+        "gap": 126,
+        "decision": "REVISE",
+        "outcome": "REVISE",
+        "wording_reuse_percent": [
+          18.9,
+          64.3
+        ],
+        "sha256": {
+          "cuts.md": "15300601c387321eadb7d75326be9a63926dca4fe3debbabf5faee39108abf32",
+          "generalist.diff": "5b64e87f8430397a9173c690a7801ff1847d7150f6522d1a41bc4a9dcfef1000",
+          "generalist.md": "232e4276b32b38f5092e0fad1c4f0c37cd6aca138bd27a6a205f98471b0c672c",
+          "generalist.revision.diff": "78b5746d83bc361332cf7ca62107f7c2f516f0c8e314cd09e514c1464d6a8a20",
+          "mad.diff": "567ee3775164878b0a2b69503a067a50d48b2d334d5231b7e02ced588f435e20",
+          "mad.md": "31b13d641504c080da412318f9515e25dc2161a0da436024e4d9dfc2fa5d3a94",
+          "mad.revision.diff": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "observations.md": "61eef5be9ec32f2948dec9bbff83087800657e1751b33ec9a5145bde64f792df",
+          "review.md": "c5e70260b61fd05beabd50f6433d563693bf02abeaa48d4853713ae1cc26bae9"
+        }
+      },
+      {
+        "generalist": {
+          "app": 606,
+          "whitespace": 598
+        },
+        "mad": {
+          "app": 509,
+          "whitespace": 507
+        },
+        "gap": 97,
+        "decision": "ACCEPT",
+        "outcome": "ACCEPT",
+        "wording_reuse_percent": [
+          17.5,
+          64.3
+        ],
+        "sha256": {
+          "cuts.md": "1d6f80db859c2ccf2310b604a4048a2df8b24ac0d67846f37d7d08fe6cb829d4",
+          "generalist.diff": "9d489fd46cc43eb01d34d0b332a950d41545ab33cc5283369b4c5289d9bf95b9",
+          "generalist.md": "fab8ff5a885408d3be717a2eb0ffae3c33f823f5dc3f73ebcc7c63e2d9953753",
+          "generalist.revision.diff": "257bc7d649e439db24bf37ebb93ed9e731a723885014e898848bd4a96c8047b9",
+          "mad.diff": "06c98341a485f9d6ee1e20f0f2ca834fe1914159080b2640b8ce423efee819b2",
+          "mad.md": "31b13d641504c080da412318f9515e25dc2161a0da436024e4d9dfc2fa5d3a94",
+          "mad.revision.diff": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "observations.md": "61eef5be9ec32f2948dec9bbff83087800657e1751b33ec9a5145bde64f792df",
+          "review.md": "be3f8a9a6dd09c5e5fa8343a9b4e0e3b084694a27a1b0ef0bc93a5016002e883"
+        }
+      }
+    ],
+    "feds-2020-028": [
+      {
+        "generalist": {
+          "app": 700,
+          "whitespace": 680
+        },
+        "mad": {
+          "app": 700,
+          "whitespace": 668
+        },
+        "gap": 0,
+        "decision": "REVISE",
+        "additional_fidelity_check": "REVISE",
+        "outcome": "REVISE",
+        "wording_reuse_percent": [
+          11.8,
+          53.8
+        ],
+        "sha256": {
+          "cuts.md": "4f00f8a621f2331173a9c0b6f1a9b7e8d54a3682e1c62f8f96595458dc350212",
+          "fidelity.md": "f3cc205ecabd4819306bcee8c26d92e8e29fc6d4e47bc587d122eef53af054bd",
+          "generalist.diff": "d238557a34799a135fd62e798a9cc7eb52a0cddee02f3deb5ebd700db170b021",
+          "generalist.md": "4eefb6956c623ff57c941d1623dd56b8836e9fe084b8bc4c058a7a1e52ab484a",
+          "mad.diff": "91d2fbe00139b1542194d78285bcf10ffdcdc88d290d6e89efd0b39d6af8100d",
+          "mad.md": "c5cbfd6b2ed587f0d31aba96d9d851b67079d8ceb5efb795535cfcbca6f00116",
+          "observations.md": "eef03a0d0254054168fd571a4388564467dc8285ca8540a269a408c22e8a4f52",
+          "review.md": "9dca86881d1f46f0075810ca6fe35caf5fb88afe659050d27e7dc3c7ef3838c2"
+        }
+      },
+      {
+        "generalist": {
+          "app": 700,
+          "whitespace": 684
+        },
+        "mad": {
+          "app": 698,
+          "whitespace": 667
+        },
+        "gap": 2,
+        "decision": "ACCEPT",
+        "outcome": "ACCEPT",
+        "wording_reuse_percent": [
+          21.3,
+          61.5
+        ],
+        "sha256": {
+          "cuts.md": "33f7d45561cf49565edac6357d5f9a6c8dcb85137b6134a0e9989c761f549931",
+          "generalist.diff": "e1cade091174a615001db53cc1a738ac64649ab90cb43eccd1eb32eb057bd463",
+          "generalist.md": "28ca122783d1a416a863b49858ddac3d45da6145bfd15f066d066fc49d23ceb6",
+          "generalist.revision.diff": "774d0b0f7affcdd2d5570ad2a0766760ab0050c545e713cb1d9035fdc26f1847",
+          "mad.diff": "708328c332cb310b3206fe8227c23878a57b7546b6b4316fec8421c22ea59b34",
+          "mad.md": "88f9e0dfd93e477ba087e29f882fcf4866f6d79a1000034d43ba449ce12f3520",
+          "mad.revision.diff": "8ba7b98b848b9d49afb8717941038ac25598710fcc55b9d04ca7aee00026589f",
+          "observations.md": "e9ee6bbf811d856bfa7ba99af029b3fe6b4e263ccb38ec16c442ee3f6b6b995d",
+          "review.md": "6a20d1021d8591d11b197c07160137dcd355f60a26ccba5881d52576120b74c8"
+        }
+      }
+    ],
+    "feds-2020-033": [
+      {
+        "generalist": {
+          "app": 699,
+          "whitespace": 686
+        },
+        "mad": {
+          "app": 661,
+          "whitespace": 663
+        },
+        "gap": 38,
+        "decision": "REVISE",
+        "additional_fidelity_check": "REVISE",
+        "outcome": "REVISE",
+        "wording_reuse_percent": [
+          15.3,
+          86.4
+        ],
+        "sha256": {
+          "cuts.md": "4e85acb1703caba83319d2249a2f8e1d5419f322d1a6006de6b8b39303d77b4d",
+          "fidelity.md": "c1c1ea74471f6aa76c41255866ff0605631551cb6e09a4ac958316fb63b238dd",
+          "generalist.diff": "ecefabb5eb88b2b0289c4726e5517f0c27b7ba7b4107bc29edc09f49673ddb72",
+          "generalist.md": "04af1802ebde1c691b88f025479aaaeb024c8f9f8e930ca6a29faafe0aeb2099",
+          "mad.diff": "8479d60cd9f41d9b7351ba998f55de9ea92d55234d70d0aaf139fe76430da69e",
+          "mad.md": "9af41e6b362f6d68af35e04bec49feb76aff87e3645192c5d8623d77d41e6746",
+          "observations.md": "6b2e74e6e796da5ef00cd4c074f71362aa6aa93c9bc95f8aec57444aa567f9ac",
+          "review.md": "8b1d87f81519a9a3312df76f8ba5720d15569e18f01b9a3e11364e486cbd338f"
+        }
+      },
+      {
+        "generalist": {
+          "app": 699,
+          "whitespace": 683
+        },
+        "mad": {
+          "app": 661,
+          "whitespace": 663
+        },
+        "gap": 38,
+        "decision": "ACCEPT",
+        "outcome": "ACCEPT",
+        "wording_reuse_percent": [
+          24.2,
+          86.7
+        ],
+        "sha256": {
+          "cuts.md": "d0a37a3949da17403e04a64c865768768cd785bc5e7407db755deda1ba54957c",
+          "generalist.diff": "2355a06109411e92e6a4355e8bce77154d3fc8c8bedaf6eade35a0e1f9ca04b1",
+          "generalist.md": "d26d7b65e66450f68d1b7d9a2e2fff48e617e1bb7c04c0a03f04920219377e47",
+          "generalist.revision.diff": "8bab99a47ec2d999ed13ebb974d8afb3975feb7497e78a8dd9bec66c1032d28d",
+          "mad.diff": "34573b3b74b6cea92c10b689a044fd08f5af4b4151dbf5bde5136a254f45194e",
+          "mad.md": "c80c874a645aafe313e9309c43b6ff61828493add8264791254398fca08d8892",
+          "mad.revision.diff": "48ff92f85637b5b868b1c6b68d34771eef9e7051c9d6383a681eee2e91f4a1f0",
+          "observations.md": "4f213c6d6899bba949797286d967017136d9a94bcef5428aa74e986154cab6c3",
+          "review.md": "0dfe6a2709686108a7b337b3c8a9235570a4035bec59e259b92b8c1688d1df03"
+        }
+      }
+    ],
+    "ifdp-2020-1274": [
+      {
+        "generalist": {
+          "app": 543,
+          "whitespace": 519
+        },
+        "mad": {
+          "app": 448,
+          "whitespace": 449
+        },
+        "gap": 95,
+        "decision": "REVISE",
+        "additional_fidelity_check": "REVISE",
+        "outcome": "REVISE",
+        "wording_reuse_percent": [
+          6.5,
+          68.5
+        ],
+        "sha256": {
+          "cuts.md": "831dbe78f8721d00edcb5930f56af6ca090962bf89a942bc7a3208ade8023191",
+          "fidelity.md": "58a19bb73af5b6a44b9466d0f4f302cf2d00c46aa6807c7743201c793921482b",
+          "generalist.diff": "f0e52be4676928d93924b520467ef1ba539ba3ef0839b0493cf3598e0cb1314d",
+          "generalist.md": "c63299336f579ee0197c7b5615e6160107001e848831f2138ca349ef07cf4ed5",
+          "mad.diff": "91fa0b3e8d6128f8037533569ff81bc1f3d8828f2d2dea913afd474eb4324461",
+          "mad.md": "c6354ec0ce3c6652ab26ac79b0714d93fd4b389c51ab1fe7b12e35eeea55c2d1",
+          "observations.md": "329e442469cd3a39d74bb2e9e86d52705787c9d21f6239a3595e1113cd8933c9",
+          "review.md": "59b27909a4d48a54aadd78f13c8a0c6dde9a2dc69b52fcc86cfef70f1b8a5ba7"
+        }
+      },
+      {
+        "generalist": {
+          "app": 545,
+          "whitespace": 537
+        },
+        "mad": {
+          "app": 446,
+          "whitespace": 458
+        },
+        "gap": 99,
+        "decision": "ACCEPT",
+        "outcome": "ACCEPT",
+        "wording_reuse_percent": [
+          35.4,
+          77.6
+        ],
+        "sha256": {
+          "cuts.md": "43ca02786da303b6ebb040714282ffd5662b26db3c49c0478fef37fe6672e7a8",
+          "generalist.diff": "3cfb06d2d55463383cc7362303b020da47945e01f605dbff7370efe5c8ae2bcd",
+          "generalist.md": "3765684de4c4f30e9b3c5ca2400da3104e095e260a0443f5c188fa894bb851a3",
+          "generalist.revision.diff": "e845fa6d496b5d258cfd478259e124168de966d87761ef3e7ec59e0a50c9c7e3",
+          "mad.diff": "ebcd19f98c451908c55ec34a0e9f308406f62e5e0f34db1b6f71f595f5d00a44",
+          "mad.md": "c54a7d712630cd4fe050b86ed5a9a1eea303017a4cdc365d00fc391895dbd8ff",
+          "mad.revision.diff": "6d3963ae117d9d4af4c3c71f25b1adb6c30584e5ac7c42ffd177192f6df77501",
+          "observations.md": "0f56ee2629e2680e1e74095db7ab23b3f45309b5f504e38ee0bd03c135461a98",
+          "review.md": "a4255b3177b147f5ebd7aa63a258c8592f37fa776c6089646d40ceea8bcf2f3e"
+        }
+      }
+    ],
+    "ifdp-2019-1257": [
+      {
+        "generalist": {
+          "app": 699,
+          "whitespace": 676
+        },
+        "mad": {
+          "app": 695,
+          "whitespace": 666
+        },
+        "gap": 4,
+        "decision": "REVISE",
+        "additional_fidelity_check": "REVISE",
+        "outcome": "REVISE",
+        "wording_reuse_percent": [
+          13.4,
+          55.2
+        ],
+        "sha256": {
+          "cuts.md": "ce3ad03675d670549673a6919deddf89c98832f0388eb860fc11f32f7c2f8661",
+          "fidelity.md": "1dc9d6b1d1c07047c5c5a99dc82c63f9eb6a0b19824f3ca41428f83d0f638a1a",
+          "generalist.diff": "d76f4aa8ad7efed07545bf9bc216c75684b49d78d7a64a0d7710cdc3ff8ceda7",
+          "generalist.md": "232c7a6882e41e9a383367a0f86e4ebf21614ce2841e76a4fc08ad07b9fdac03",
+          "mad.diff": "27a36deb8a82769d123ce6f9fc4a3928305e25fffe556063f5353bfca9b36786",
+          "mad.md": "63ca2a555e7b91c868d3f121fc4be0096485ecedd390c2d485836fe70d46ce95",
+          "observations.md": "9b585eb7d71e08b3444ef4d885c8bd4058fcec4f219ab2ed1d0b092cd66be061",
+          "review.md": "7156a6094c6451a2f355aa59c4d14e013e37d1a44f7f890517dfaf4bcdac62f9"
+        }
+      },
+      {
+        "generalist": {
+          "app": 698,
+          "whitespace": 687
+        },
+        "mad": {
+          "app": 694,
+          "whitespace": 698
+        },
+        "gap": 4,
+        "decision": "ACCEPT",
+        "outcome": "ACCEPT",
+        "wording_reuse_percent": [
+          36.2,
+          83.8
+        ],
+        "sha256": {
+          "cuts.md": "ed513c51f77703e85f85e4a17319a892e8083cc13dbb73ab2e5d258c1dd33d79",
+          "generalist.diff": "a265d90c306b32194cf6404ff26518de1354aa2143c58aee51ae96ad085d6e93",
+          "generalist.md": "8925e4685f151f570080a8282eb0c4b5ac2151a54262d2befaffe9b527e1b0df",
+          "generalist.revision.diff": "76aeb1bc0022f610a82505435481b54a0f35fb02d69bccc621f19522c224d4af",
+          "mad.diff": "d64a34f358498d2b8a0cd6ee1edcedc067fbabb92ae934ad35ef16fd44169406",
+          "mad.md": "b1537da7419491ac7f0b3293ff04f2168602da7788c2a79520cd0c2002c8a76f",
+          "mad.revision.diff": "3275d9ac1ad15b09f80b3dee9ac28738a7b083cccb05f33f56acc480c09d812f",
+          "observations.md": "b349b2a73053718eef65faddf9399ff8431df3140a58b79874baaaed261dfaa0",
+          "review.md": "2596102230335f50a951b1cee05ebb50615ae0f0cd00a60735d29bf57da445b8"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+# Round 01
+
+**L.** Kept the opening and closing, six-part sequence and nearly all substantive requests, including 1’s optional elasticity, 4’s alternatives on dilution and commitment, 5’s funded variant or narrower claim and 6’s proof repair. Recast 4’s untested welfare-units point as a clarification without process history. Dropped the Table 5 and Figure 6 presentation fixes and Section 5.2 wording in 6. No decision or extra evidence from M.
+
+**G.** Assessment’s four priorities govern the numbering. Preserved 2.1’s balanced-budget argument and institutional example, 2.2’s stationarity calculation and alternative experiments, 2.3’s panel design and regime test, and 2.4’s audit including the filter caveat. Shortened Summary’s model exposition and sample details. Cut 2.3’s Fisher-z and weighting options and rival explanations, and 2.4’s column statistics. Kept the spread misfit from 2.5 and the disputed sign and welfare logic from 2.6 as residual requests. Omitted the wage floor, crisis frequency, multiplier and Samuelson decomposition, further default channels, constraint signs and Minor Comments including grid checks. Kept 2.7’s official financing, zero-spending objection, bondholder value, gain magnitudes and enforcement, dropping the Inada argument, debt-brake and window search. Preserved the recommendation.
+
+Both approach the soft upper guideline to keep conditions and examples. G’s ∂Ω/∂h claim and objection to Proposition 2’s zero-spending equality remain distinct from L’s hump shape and assessment that Proposition 2 is correct.

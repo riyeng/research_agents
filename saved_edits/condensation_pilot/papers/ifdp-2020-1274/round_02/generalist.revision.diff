@@ -1,0 +1,40 @@
+--- round_01/generalist.md
++++ round_02/generalist.md
+@@ -1,23 +1,27 @@
+ **Overall assessment**
+ 
+-The paper quantifies, ex ante, how Belt and Road Initiative (BRI) infrastructure would change shipment times and ad valorem trade costs. A worldwide set of bilateral, sector-specific trade cost shocks is a genuinely useful public good, already used in follow-on work. The network approach captures Kenya's dependence on Myanmar/Pakistan projects. The authors are candid about several limitations.
++The paper quantifies, ex ante, how Belt and Road Initiative (BRI) infrastructure would change shipment times and ad valorem trade costs. A consistent, worldwide set of bilateral, sector-specific trade cost shocks is a genuinely useful public good. Its adoption in follow-on work attests to its value. The network approach, which takes interdependence among projects seriously, is the right conceptual frame.
+ 
+-This data/measurement paper rests on assumptions neither well justified nor tested for sensitivity. The supplemental appendix was not provided, so I could not assess the project list, validation or value-of-time aggregation. My recommendation is **major revision**.
++This measurement paper rests on assumptions neither well justified nor subjected to sensitivity analysis. The supplemental appendix was not provided. I therefore could not assess the project list, validation or value-of-time aggregation. My recommendation is **major revision**.
+ 
+ **Principal requests**
+ 
+-1. **Time costs.** This is my most serious concern. With total trade cost = tariff + transport + time cost, only time cost changing and linear valuation, the percentage reduction in total costs equals the time-cost share times the percentage reduction in time. The ratio of mean reductions (cost to time) is about 0.88 in both scenarios (1.05/1.19 and 2.19/2.49), implying an average time share close to 90%.
++1. **Time costs.** This is my most serious concern. With total trade cost = tariff + transport + time cost, and only the time cost changing, the percentage reduction in total trade costs equals the time-cost share times the percentage reduction in time, under linear valuation.
+ 
+-   If `Value_of_time_HS2` is a fraction per day, the mean of 0.066 implies 6.6% per day against Hummels and Schaur's roughly 0.6–2.3%. At 22.9 days on average this implies roughly 150% ad valorem, consistent with mean `baseline_total_pre_BRI` of 1.56 if this means 156%. Under the stated formula, identical time and cost maxima (61.52% and 65.16%, Tables 5–6) require zero tariffs and transport costs for those observations, suggesting a computational issue or undocumented treatment of zeros.
++   The ratio of mean trade-cost reduction to mean time reduction is about 0.88 in both scenarios. This implies that time costs make up, on average, close to 90% of total trade costs. That is far above what tariffs and freight margins in GTAP would suggest unless time costs are very large in levels.
+ 
+-   State units for every variable, report the time-share distribution, reconcile the magnitudes with Hummels and Schaur and explain the maxima. Report absolute percentage-point changes (value of time × Δdays), much less sensitive to baseline levels.
++   If `Value_of_time_HS2` is a fraction per day, the mean of 0.066 implies 6.6% per day against Hummels and Schaur's roughly 0.6–2.3%. At 22.9 days on average, this implies roughly 150% ad valorem. Under the stated formula, identical time and cost maxima (61.52% and 65.16%, Tables 5–6) require zero tariffs and transport costs for the relevant observations.
+ 
+-2. **Extrapolation and uncertainty.** Discuss applying a marginal US air-versus-ocean value linearly over the full trip, across countries and to goods rarely air-shipped, whose valuations are likely lower. Vary value of time (e.g., Hummels–Schaur confidence intervals), speeds, the 4× maritime preference, 5% switching threshold and port and border rules, ideally via Monte Carlo draws. Report percentile bands for headline and corridor results and ideally distribute ranges for each pair-sector observation.
++   State units explicitly, report the distribution of the time-cost share, reconcile the magnitudes with Hummels and Schaur and explain the identical maxima. Report absolute percentage-point changes in ad valorem costs (value of time × Δdays). These are much less sensitive to the baseline level of time costs.
+ 
+-3. **Bounds.** Only mode switching is bracketed. Even “minimum gains” assume completion of planned projects, post-BRI speeds and no capacity constraints. Relabel as scenarios and separate effects by project status. Counting time saved switching to typically costlier rail while holding freight fixed overstates savings. Net out a freight-rate differential or label the upper bound time-only and discuss the bias.
++2. **Bounds.** The bounds bracket only mode switching. Both assume all planned projects are completed and capacity is unconstrained. I suggest relabelling them as scenarios and separating effects by project status.
+ 
+-4. **Validation.** The maritime share of city-pair routes (82.3%) is not comparable to OECD shares of volume (80%) or value (70%). Show comparable weighted shares and validate against observed corridor transit times in the main text.
++   Rail freight across Eurasia is typically considerably more expensive per unit than ocean freight. That is why the authors impose a strong maritime preference. Counting the time benefit of switching while ignoring the cost penalty overstates trade-cost reductions. The upper bound should either net out a freight-cost differential or be reframed as time-only with a discussion of the direction of bias.
+ 
+-5. **Aggregation.** Simple averages appear to give negligible flows equal weight. Report trade-weighted averages alongside, noting the static-weight caveat. Clarify whether zero-trade pairs enter Table 6 and whether BRI-economy time reductions of 1.7–3.2% vs Table 5's 2.37–3.96% reflect all partners vs within-BRI pairs.
++3. **Uncertainty.** Discuss extrapolating US air-versus-ocean estimates to rail and all countries. Vary speeds, the 4× maritime preference, port and border rules and value of time, ideally via Monte Carlo draws. Report percentile bands for the headline and corridor results.
+ 
+-Distinguish ex ante measurement from causal evidence and discuss use of the shocks as exogenous inputs subject to these caveats. With these revisions, the paper could make a lasting contribution as a reference dataset for BRI analysis.
++4. **Validation.** The maritime share of city-pair routes (82.3%) is not comparable to a volume or value share. Show comparable modal shares and validate against observed transit times in the main text.
++
++5. **Aggregation.** The world and BRI averages in Tables 4–7 appear to be simple averages. Simple averages give equal weight to negligible flows. Trade-weighted averages should be reported alongside, with the static-weight caveat the authors already note.
++
++Discuss how to use these ex ante shocks as exogenous inputs subject to the above caveats. With these revisions, the paper could make a lasting contribution as a reference dataset for BRI analysis.

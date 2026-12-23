@@ -1,0 +1,7 @@
+REVISE
+
+The first review found accurate coverage. A second check against the original wording found a loss of argumentative voice and one consequential contrast.
+
+- G §§1, 3.1 and 3.5. The opening and terse imperatives such as “Compute pseudo-true values” leave little of the referee's explanation for why the main experiment is interesting. Recover some intact source sentences, especially “What practitioners need to know” and the role of persistent bias at T = 500. Keep the concrete experiment, restore the referee's original questions and drop secondary implementation detail to make room. Introduce the role of γ using §3.6. Prefer the source's own phrasing wherever the argument already fits.
+- G §3.2 explicitly accepts the 40 versus 2 log point comparison as a curvature argument. L §4 explicitly challenges the illustration. Restore G's position in the text. Keep the separate initialization judgments. G §3.7 and M use different labels for 3.96 and 1.59. Preserve G's own interpretation without recasting either review.
+- L needs small voice changes and headings. Retain its sentences and register as closely as possible. The cross-reference and percentile slips in item 6 are cosmetic. Drop them and the low-stakes correction block. Put the greeting below the assessment heading as in the reference pairs. Prioritize G's argument over a long list of ancillary details to keep the two texts reasonably close.

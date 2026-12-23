@@ -1,0 +1,5 @@
+REVISE
+
+- G §§2.1–2.3. The dense succession of imperatives turns the referee's explanation into a checklist. Preserve more intact language, especially the role of impatience in the counterfactual and the reason for a panel test. Keep “For example” on the proposed regression. Cut ancillary checks before compressing the four ranked revisions further.
+- G §2.7 takes issue with the equality written for a zero spending cap. “Zero spending is not the unconstrained problem” alone leaves that objection implicit. Keep the precise objection, relative to L's judgment about Proposition 2. Keep G §2.6's sign claim as the referee's own assertion and preserve the competing claim in L. Both need the relevant conditions.
+- L uses short direct requests in groups. Prefer close deletion and a few joins over converting the whole letter to dense paragraphs. Preserve important alternatives, qualifications and the distinctive diagnostics while cutting incidental bookkeeping. Put the greeting below the assessment heading.

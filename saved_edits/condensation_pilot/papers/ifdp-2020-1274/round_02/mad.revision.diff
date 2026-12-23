@@ -1,0 +1,41 @@
+--- round_01/mad.md
++++ round_02/mad.md
+@@ -1,8 +1,8 @@
++**Overall assessment**
++
+ Dear authors,
+ 
+-**Overall assessment**
+-
+-Thank you for a clearly structured and useful piece of work. The released global and regional databases are a valuable empirical resource. The network framing is the paper's main intellectual payoff. Gains to Kenya depend on links in Myanmar, Thailand and Pakistan, spillovers reach non-BRI pairs such as Australia–Rwanda, and gains are not proportional to local investment. The decision is to invite a resubmission. I value the project. My concerns are about whether the reported magnitudes can be audited and correctly labelled.
++Thank you for a clearly structured and useful piece of work. The released global and regional databases are a valuable empirical resource. The network framing is the paper's main intellectual payoff. Gains to Kenya depend on links in Myanmar, Thailand and Pakistan, spillovers reach non-BRI pairs such as Australia–Rwanda, and gains are not proportional to local investment. The decision is to invite a resubmission. My concerns are about whether the reported magnitudes can be audited and correctly labelled.
+ 
+ **Principal requests**
+ 
+@@ -22,10 +22,23 @@
+ 
+ Third, either model freight-rate changes under sea-to-rail switching or relabel the upper-bound trade-cost result as time-only. Describe the lower and upper bounds as scenarios unless you can show they bracket the outcome.
+ 
+-Fourth, add sensitivity analysis over rail and maritime speeds, the 4× maritime preference, the 5% tolerance, the port-delay rule, the border-charging rule for transit countries, the snapping tolerance and the project set.
++Fourth, add sensitivity analysis over
++
++- rail and maritime speeds,
++- the 4× maritime preference,
++- the 5% tolerance,
++- the port-delay rule,
++- the border-charging rule for transit countries,
++- the snapping tolerance, and
++- the project set.
+ 
+ Fifth, specify the routing objective precisely. State how the 4× rule is implemented, whether reported times are actual or preference-weighted, and the modal-share measure. Report how many pairs were retuned or reset.
+ 
+-I also ask you to report trade-weighted aggregates next to the simple means and state how zero-baseline rows are treated. Document the city exclusions and bring the pre-BRI validation and the corridor figures into the main text. Fix the broken cross-reference. Recast 'the BRI will significantly reduce' as the scenario effect of completing this project inventory on the 2015 network.
++I also ask you to
+ 
+-Please discuss openly the transferability of US-based value-of-time estimates, the fact that sector variation comes only from value-of-time weights on one pair-level route, and the additionality of listed projects. These do not require a new design.
++- report trade-weighted aggregates next to the simple means,
++- state how zero-baseline rows are treated,
++- document the city exclusions and bring the pre-BRI validation and the corridor figures into the main text, and
++- recast 'the BRI will significantly reduce' as the scenario effect of completing this project inventory on the 2015 network.
++
++Several interpretive limits should be discussed openly. These include the transferability of US-based value-of-time estimates, the fact that sector variation comes only from value-of-time weights on one pair-level route, and the additionality of listed projects. These do not require a new design.

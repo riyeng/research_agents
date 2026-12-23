@@ -1,0 +1,7 @@
+ACCEPT
+
+**Generalist.** The source map tracks G §5 accurately. Requests 1–7 retain all six priorities, including the numerical lower bound on Ω, the possible advantage of knowing initial states at T = 100, the conditional objection to discrete income draws, and the distinction between prudence and substitution. Request 4 preserves the contrast between the single sample and Table 1 and the test of kink curvature. Request 7 faithfully uses G §3.7’s description of 3.96 and 1.59 as bias figures despite the different terminology outside L. The praise for Figure 5 and coverage, the information-set objection and the major revision judgment survive. Cutting G §3.2’s normalization suggestion and §3.9’s additional filter proposals is reasonable given the retained validation tests.
+
+**MAD.** The letter preserves L’s factorial-design praise, confidence in the Monte Carlo and dismissal of initialization as a material driver. Requests 1–5 retain the variance-matching alternative, the limits of the joint-estimation sample, the peak-shift objection and the T = 100 qualification on prior effects. L §6’s corrections and the closing option to narrow claims remain intact. I found no additions from the rationale or revision path.
+
+**Pair.** The map and cuts account for the compression. Both texts are readable and argued, with distinct judgments about initialization and different levels of specificity about remedies. The app counts are 642 and 545 words, a gap of 97. No earlier findings apply.

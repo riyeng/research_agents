@@ -1,0 +1,232 @@
+{
+  "version": "v1",
+  "model": "gpt-6.3-astra",
+  "reasoning_effort": "high",
+  "execution": "Separate Codex editor and independent reviewer contexts",
+  "source_commit": "581f2350bfa4bc2258b6adae50042f0757703b54",
+  "reference_commit": "ef6b417694c2dd6eea91969584780f58df9568ce",
+  "prompts": {
+    "v1/editor.md": "8661f1b064c5f123cf4fb8fef2b08ae926ed9cccc658439a4b4828714261ca04",
+    "v1/reviewer.md": "592cdc3076ef57f9c4e57fd886b0f56065fd39eb0bcba7a530c8af8fb1db1d78"
+  },
+  "reference_notes_sha256": "289cb13975f92dfb83a6514f02501f799142d214d8308887d18e1956608059f6",
+  "references": {
+    "feds-2019-002": {
+      "generalist": {
+        "path": "generalist_promptB_opus55/papers/feds-2019-002/review.md",
+        "sha256": "4ba3b5b7f01219fdc92b44e56f40b71b0a465505d9338f88b70449df398d4db0"
+      },
+      "report": {
+        "path": "benchmark-11-09/runs/opus55_select_editor/papers/feds-2019-002/report.md",
+        "sha256": "d2cc0f70102e28339773af8754065e9f8c4006e385e79c04c70d4dd1974e6081"
+      },
+      "letter_sha256": "0d3fad6e57d0942876c24bd93a04932ac5dcfa55d96d09e2688f44fc3699ff84",
+      "source_app_words": [
+        3322,
+        760
+      ],
+      "first_pass": {
+        "path": "output_comparison_app/comparison_first_pass_opus55/feds-2019-002/generalist_mad.json",
+        "sha256": "eea4e0cf17a67a2b819806ab8ce9906c3c9614c2fb37464f4d08860d99da1218"
+      },
+      "target_sha256": "c583cf8f74a1d0c9c70cf99fc0b32e4df9d346ec44071808bc3a359dbf8723d0",
+      "target_app_words": [
+        616,
+        665
+      ]
+    },
+    "feds-2019-006": {
+      "generalist": {
+        "path": "generalist_promptB_opus55/papers/feds-2019-006/review.md",
+        "sha256": "71a90b4a0a3c8f5f4d24ec83afaa7a350dceb2038f181e4e3a8d112da8344c74"
+      },
+      "report": {
+        "path": "benchmark-11-09/runs/opus55_select_editor/papers/feds-2019-006/report.md",
+        "sha256": "511b73320eae73466aac84030123881f8c6bf7caf7c3a43fb81b79c9011f798f"
+      },
+      "letter_sha256": "b0a45048c6cc89012eda9a0304f9bff6bc2bed5530541f430052180a1af5bbb4",
+      "source_app_words": [
+        3101,
+        854
+      ],
+      "first_pass": {
+        "path": "output_comparison_app/comparison_first_pass_opus55/feds-2019-006/generalist_mad.json",
+        "sha256": "c6e3506675480d7b69f8b9b70334879225377b743cffa224d2a7d32f87c10c75"
+      },
+      "target_sha256": "2937eb08ac4f040dd7c798f47335f8dbc86390e617b83af820f96e5c202f455d",
+      "target_app_words": [
+        672,
+        687
+      ]
+    },
+    "feds-2019-008": {
+      "generalist": {
+        "path": "generalist_promptB_opus55/papers/feds-2019-008/review.md",
+        "sha256": "3ced21dbd9648b10e5bdac6a41b7a26d581d3d73705fa656e9ecae42591541b0"
+      },
+      "report": {
+        "path": "benchmark-11-09/runs/opus55_select_editor/papers/feds-2019-008/report.md",
+        "sha256": "d5bf9a4249e4a1d54d27d537a6d5f72e7bbab3bc7b56dcdcbb1c7b04bae6c5ff"
+      },
+      "letter_sha256": "b6f8167e9936e3387bc103fb8320b965a4b7b8f86949c0cadc9a264470cba37f",
+      "source_app_words": [
+        3104,
+        801
+      ],
+      "first_pass": {
+        "path": "output_comparison_app/comparison_first_pass_opus55/feds-2019-008/generalist_mad.json",
+        "sha256": "cc53e715fcb9e45847202719d1908bb22eaaa9f60d0ea84d59c008647b64f548"
+      },
+      "target_sha256": "422615cac10af0f643cad082d4ac75673e99e0fd5c6c6ac03b1792d19e32c786",
+      "target_app_words": [
+        632,
+        687
+      ]
+    },
+    "ifdp-2019-1264": {
+      "generalist": {
+        "path": "generalist_promptB_opus55/papers/ifdp-2019-1264/review.md",
+        "sha256": "64eb2d5756e8045c708aa98eb25e866d93846158a71934914df4e33935001cd1"
+      },
+      "report": {
+        "path": "benchmark-11-09/runs/opus55_select_editor/papers/ifdp-2019-1264/report.md",
+        "sha256": "8e689ae3235b2deb59aaf09a0e49d99b3347d1b57b29acae1439f4b26f18e704"
+      },
+      "letter_sha256": "c7897b189e79aeb6220a7d8ce490299d20ed01120660567c4ccc9ace98bd1af2",
+      "source_app_words": [
+        4527,
+        678
+      ],
+      "first_pass": {
+        "path": "output_comparison_app/comparison_first_pass_opus55/ifdp-2019-1264/generalist_mad.json",
+        "sha256": "ddc35ca995394c1f923c138ebc704dd003fca3e30feac9a1e792565f834fd8d0"
+      },
+      "target_sha256": "225742972527f63ccd6813666fe3b408a2f497db98b3906691d4ffdd1a2cc147",
+      "target_app_words": [
+        617,
+        598
+      ]
+    },
+    "feds-2019-016": {
+      "generalist": {
+        "path": "generalist_promptB_opus55/papers/feds-2019-016/review.md",
+        "sha256": "3783818761c9a325dbaa520e900dbf5c7604912d8863601c99724fb54d56c8c5"
+      },
+      "report": {
+        "path": "benchmark-11-09/runs/opus55_select_editor/papers/feds-2019-016/report.md",
+        "sha256": "4b682fca5f0ea9d3b20c2561061501eaa42878cc140277dfb5cb9a90e088961e"
+      },
+      "letter_sha256": "6a0f9f88616b0c31fca53419bf76eba25c76ae4a38b28639bce65ab4bd8a7db6",
+      "source_app_words": [
+        2857,
+        549
+      ],
+      "first_pass": {
+        "path": "output_comparison_app/comparison_first_pass_opus55/feds-2019-016/generalist_mad.json",
+        "sha256": "2fba1f96d5ea6e176b5945b98b61608890e57bc4ded92c114c1129d1883e9443"
+      },
+      "target_sha256": "9c65b110e166707b61e95e753f6a8a8ed777ce03174a5477e5b9d70cbb23ea5b",
+      "target_app_words": [
+        576,
+        550
+      ]
+    }
+  },
+  "pilot": {
+    "feds-2019-028": {
+      "generalist": {
+        "path": "generalist_promptB_opus55/papers/feds-2019-028/review.md",
+        "sha256": "06f3ff44d6f45d272fc9ccb493552e419c518f54dc40a27db996bf84fb03c155"
+      },
+      "report": {
+        "path": "benchmark-11-09/runs/opus55_select_editor/papers/feds-2019-028/report.md",
+        "sha256": "2897e3d090105c969d952ed232d70a193de44183609eb4c2639a70d24710960e"
+      },
+      "letter_sha256": "9a8ed2a2aad1bf5858cdbdaf96ce523ce9e4fd4a8321a52cc1e83513de4dc705",
+      "source_app_words": [
+        3303,
+        526
+      ],
+      "first_pass": {
+        "path": "output_comparison_app/comparison_first_pass_opus55/feds-2019-028/generalist_mad.json",
+        "sha256": "de357f11e126ec801801ccd9e29997c21db670690542d8e42d2324d86da806e3"
+      }
+    },
+    "feds-2020-028": {
+      "generalist": {
+        "path": "generalist_promptB_opus55/papers/feds-2020-028/review.md",
+        "sha256": "162969882e0f638e09d1a62dd496936d12ece8543d0f88d6ca6974e256208d53"
+      },
+      "report": {
+        "path": "benchmark-11-09/runs/opus55_select_editor/papers/feds-2020-028/report.md",
+        "sha256": "eb060090a71395ef4b3a27cf99aeeabe4be2cef36644ae88842889c538f6988d"
+      },
+      "letter_sha256": "f42438a9283c65ebef993e43715a77b34156cb5d5be71dd8262f13afd4815a5f",
+      "source_app_words": [
+        4479,
+        785
+      ],
+      "first_pass": {
+        "path": "output_comparison_app/comparison_first_pass_opus55/feds-2020-028/generalist_mad.json",
+        "sha256": "f11fd0bc51a6255cfecd0cbbb95e6a0304226f7a04fef9d4ca649bdcb3bf3748"
+      }
+    },
+    "feds-2020-033": {
+      "generalist": {
+        "path": "generalist_promptB_opus55/papers/feds-2020-033/review.md",
+        "sha256": "a80effe8336b326c1bebe1a14e4feaf02a428470105298a3be48a25338c0618e"
+      },
+      "report": {
+        "path": "benchmark-11-09/runs/opus55_select_editor/papers/feds-2020-033/report.md",
+        "sha256": "7a614e25e49de13a428eaba2027fb1d9deb7980aacde75ea36ea61bacf9ab42c"
+      },
+      "letter_sha256": "a44a32598334008601f393317e2f049979e8d2d066bf3b1b5aff105d30db691b",
+      "source_app_words": [
+        3521,
+        659
+      ],
+      "first_pass": {
+        "path": "output_comparison_app/comparison_first_pass_opus55/feds-2020-033/generalist_mad.json",
+        "sha256": "bfe50a56adb96fdbd5ce5d13223bac067a6c49c38b5509d06f2985b5224be256"
+      }
+    },
+    "ifdp-2020-1274": {
+      "generalist": {
+        "path": "generalist_promptB_opus55/papers/ifdp-2020-1274/review.md",
+        "sha256": "ca7f7c82fdd719c26172cb1282c7e976494aa5eb9dc581b1e8c35c217e3ee9d6"
+      },
+      "report": {
+        "path": "benchmark-11-09/runs/opus55_select_editor/papers/ifdp-2020-1274/report.md",
+        "sha256": "64cd9687d50500159877e50334cf43c794f42c613c3de6e29cb03e517f1d9146"
+      },
+      "letter_sha256": "735dc9a7e8aefdfb018bc4d1b3abb831f836c96b4baa13d79159126b08a6774d",
+      "source_app_words": [
+        2776,
+        460
+      ],
+      "first_pass": {
+        "path": "output_comparison_app/comparison_first_pass_opus55/ifdp-2020-1274/generalist_mad.json",
+        "sha256": "9ad43b90a9709cfaecb9babfb90dec8f68ca722240180a9cbe797b17b0459b00"
+      }
+    },
+    "ifdp-2019-1257": {
+      "generalist": {
+        "path": "generalist_promptB_opus55/papers/ifdp-2019-1257/review.md",
+        "sha256": "8bec2d731ee10dc81baca2b15161e511988b964c01ccd2709d6dff7babaeb3b0"
+      },
+      "report": {
+        "path": "benchmark-11-09/runs/opus55_select_editor/papers/ifdp-2019-1257/report.md",
+        "sha256": "3a438d9d8efc92d57c22942b19087d597d504e35304176c466a5b4a7ac84116f"
+      },
+      "letter_sha256": "19247c6844c0adbd9a7f49dfe32b26082765e0b2f2e841bbfbe498036752c1ac",
+      "source_app_words": [
+        3290,
+        802
+      ],
+      "first_pass": {
+        "path": "output_comparison_app/comparison_first_pass_opus55/ifdp-2019-1257/generalist_mad.json",
+        "sha256": "20958b27cb16653c9ade0cbb8c211ecf258b7cf439f12ce359f298580c639ba1"
+      }
+    }
+  }
+}

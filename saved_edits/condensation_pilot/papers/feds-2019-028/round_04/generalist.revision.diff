@@ -1,0 +1,22 @@
+--- round_03/generalist.md
++++ round_04/generalist.md
+@@ -1,8 +1,8 @@
+ **Overall assessment**
+ 
+-The paper asks how solution approximation error and likelihood misspecification interact in a consumption–saving model with a borrowing limit. With CRRA utility, γ governs both risk aversion and the inverse IES. OccBin and spurious measurement error both bias γ upward. The combined bias exceeds the sum of the individual biases, and credible-set coverage collapses away from the VFI/inversion-filter benchmark.
++The paper asks how solution approximation error and likelihood misspecification interact in a consumption–saving model with a borrowing limit. With CRRA utility, γ governs both risk aversion and the inverse IES. OccBin and spurious measurement error both bias γ upward. Credible-set coverage collapses away from the VFI/inversion-filter benchmark.
+ 
+-The question matters. Many applied papers combine piecewise-linear solutions with particle filters and a hard-wired measurement-error share, often with little discussion. The one-parameter design makes likelihood contours easy to visualize. Table 1 reports frequentist coverage of Bayesian credible sets. Yet the most practically relevant counterfactual remains unexamined.
++The question matters. Many applied papers hard-wire a measurement-error share in particle filters. The one-parameter design makes likelihood contours easy to visualize. Table 1 reports frequentist coverage of Bayesian credible sets. Yet the most practically relevant counterfactual remains unexamined.
+ 
+ **Principal requests**
+ 
+@@ -10,7 +10,7 @@
+ 
+    When Ω is estimated jointly with γ, with prior mass near zero, does the bias disappear? If Ω must be bounded away from zero for numerical reasons, how large is the residual bias as a function of that bound? When the data contain measurement error, how does the particle filter (PF) with estimated Ω compare with the inversion filter (IF) ignoring it? Recommending the IF is risky (Figure 5). Compare fixed, estimated and zero Ω in both designs.
+ 
+-2. **Filter comparability.** The IF starts at true states, the PF at simulated ergodic draws. With T = 100 and persistent debt, this advantage may matter. Initialize both filters identically or show that the difference is immaterial. Check that PF likelihood shape converges to IF likelihood shape as Ω approaches zero and particle count rises. The likelihood levels in Figure 3 are not directly comparable. The discussion of “40 log points” versus “2 log points” is about curvature and is fine.
++2. **Filter comparability.** The IF starts at true states, the PF at simulated ergodic draws. With T = 100 and persistent debt, this advantage may matter. Initialize both filters identically or show that the difference is immaterial. Check that PF likelihood shape converges to IF likelihood shape as Ω approaches zero and particle count rises. Figure 3’s likelihood levels are not directly comparable. The 40-versus-2 log-point curvature comparison is fine.
+ 
+ 3. **The “exact” benchmark.** If the data are simulated with discrete Tauchen states, the Gaussian likelihood in equation (12) is itself misspecified. For continuous draws, specify interpolation in debt and income. Report mean and maximum Euler errors over the ergodic distribution and check sensitivity to doubling grid density.
+ 
