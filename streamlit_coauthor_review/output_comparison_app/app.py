@@ -438,6 +438,8 @@ def render_comparison(
             return
 
         draft_session_key = f"{paper_id}_{widget_prefix}_draft_snapshot"
+        if message := st.session_state.pop(f"{draft_session_key}_saved", None):
+            st.success(message)
         opened_draft = editing_snapshot(document_key(draft_path), draft, draft_session_key)
         draft = opened_draft.content
         draft_key = f"{paper_id}_{widget_prefix}_draft_{revision_token(draft)}_{opened_draft.version}"
@@ -468,7 +470,10 @@ def render_comparison(
             except OSError as error:
                 st.error(f"Could not save the drafts: {error}")
             else:
-                st.success("Drafts saved to GitHub." if store.persistent else "Drafts saved locally.")
+                st.session_state[f"{draft_session_key}_saved"] = (
+                    "Drafts saved to GitHub." if store.persistent else "Drafts saved locally."
+                )
+                st.rerun()
 
 
 def render_perspective_tables(left: str, right: str) -> bool:
@@ -563,6 +568,8 @@ def render_proposal(
     edit_session_key = f"{paper_id}_{comparison}_proposal_snapshot"
     if not editing:
         st.session_state.pop(edit_session_key, None)
+    if message := st.session_state.pop(f"{edit_session_key}_saved", None):
+        st.success(message)
     if editing:
         opened = editing_snapshot(document_key(path), {"left": left, "right": right}, edit_session_key)
         if opened.content:
@@ -589,11 +596,12 @@ def render_proposal(
                 except OSError as error:
                     st.error(f"Could not save the proposed excerpts: {error}")
                 else:
-                    st.success(
+                    st.session_state[f"{edit_session_key}_saved"] = (
                         f"Saved · {labels[0]} {word_count(edited_left):,} words · "
                         f"{labels[1]} {word_count(edited_right):,} words"
                         + (" · stored in GitHub" if store.persistent else " · local save")
                     )
+                    st.rerun()
         return
 
     if not (left or right):

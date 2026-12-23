@@ -60,6 +60,21 @@ class AppStorageTests(unittest.TestCase):
         self.assertEqual((APP / "comparison_first_pass/feds-2019-002/pre_post.json").read_bytes(), before_prepost)
         self.assertEqual(remote.content["source_metadata"]["generalist_model"], "us.anthropic.claude-opus-5-5-api3")
 
+    def test_consecutive_saves_keep_latest_editor_text(self):
+        at = self.app()
+        self.unlock(at)
+        backend = FakeGithub(self.state)
+        for text in ("First revision", "Second revision", "Third revision"):
+            next(x for x in at.text_area if x.label == "Generalist — Opus 5.5").input(text)
+            next(x for x in at.button if x.label == "Save proposed excerpts").click().run()
+            self.assertFalse(at.exception)
+            self.assertEqual(next(x for x in at.text_area if x.label == "Generalist — Opus 5.5").value, text)
+            self.assertEqual(backend.read(KEY).content["left"], text)
+        self.assertEqual(
+            [revision["content"]["left"] for revision in backend.read(KEY).history[-3:]],
+            ["First revision", "Second revision", "Third revision"],
+        )
+
     def test_stale_browser_keeps_text_and_cannot_overwrite_backend_edit(self):
         at = self.app()
         self.unlock(at)
